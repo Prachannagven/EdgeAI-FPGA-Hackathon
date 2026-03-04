@@ -1,0 +1,34 @@
+{
+  "model": {
+    "n_features": 1,
+    "seq_len": 50,
+    "hidden": 16,
+    "num_blocks": 3,
+    "kernel_size": 3,
+    "repr_dim": 64,
+    "n_time_feats": 6,
+    "n_power_stats": 4,
+    "fnn_hidden": 128,
+    "dropout": 0.1
+  },
+  "training": {
+    "run_name": "hybrid_20260303_214721",
+    "seq_len": 50,
+    "hidden": 16,
+    "num_blocks": 3,
+    "repr_dim": 64,
+    "fnn_hidden": 128,
+    "dropout": 0.1,
+    "batch_size": 512,
+    "epochs": 40,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "patience": 8,
+    "num_samples": 100000,
+    "split_seed": 42,
+    "device": "cuda",
+    "num_workers": 4,
+    "fit_blend": true,
+    "amp": true
+  }
+}

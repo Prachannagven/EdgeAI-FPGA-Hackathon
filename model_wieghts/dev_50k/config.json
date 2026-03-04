@@ -1,0 +1,30 @@
+{
+  "model": {
+    "n_features": 8,
+    "seq_len": 1440,
+    "hidden_channels": 32,
+    "num_tcn_blocks": 4,
+    "kernel_size": 3,
+    "fourier_len": 256,
+    "top_k_fourier": 16,
+    "n_time_feats": 6,
+    "n_power_stats": 4,
+    "fnn_hidden": 128,
+    "dropout": 0.1
+  },
+  "training": {
+    "run_name": "dev_50k",
+    "epochs": 40,
+    "batch_size": 512,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "patience": 8,
+    "device": "cuda",
+    "seq_len": 1440,
+    "max_rows": 50000,
+    "amp": true,
+    "data_path": "C:\\Users\\prami\\Documents\\Code\\Projects\\EdgeAI-Hackathon\\data\\household_clean.csv",
+    "train_frac": 0.7,
+    "val_frac": 0.15
+  }
+}
