@@ -5,11 +5,10 @@ Training pipeline for the HybridForecaster (LightTCN + tree ensembles).
 
 What this does differently from train.py
 -----------------------------------------
-• Uses LightTCN (seq_len=50, 16 hidden, 3 blocks) instead of TCNN_lite.
-• After the neural training phase, builds AugFeatureBuilder and fits two
-  HistGBM tree ensembles:
-      tree_plain  – 56 rich aggregate features
-      tree_aug    – 56 aggregate + 64 TCN repr = 120 features
+• Trains LightTCN whose trunk now receives ALL 42 aug features (rolling stats,
+      autocorr, range, EMA — no FFT) in addition to TCN pool output.
+• After neural training, fits one HistGBM ensemble:
+      tree_aug   – 42 aug features + 64 TCN repr = 106 features
 • Optionally fits per-horizon blend weights on the val set (--fit_blend).
 • Evaluates and prints per-horizon MAE for each component and the final blend.
 • Saves the full HybridForecaster (neural + trees + blend weights) to:
@@ -55,6 +54,104 @@ from models.tcn_aug import (
     HybridForecaster,
 )
 from utils.dataset import HouseholdDataset, make_baseline_features_indexed
+from torch.utils.data import Dataset
+
+
+# ── AugDataset wrapper ────────────────────────────────────────────────────────
+
+
+class AugDataset(Dataset):
+    """
+    Wraps a Subset of HouseholdDataset and replaces the (time_feats, power_stats)
+    fields with a precomputed aug_feats tensor.  Returns (x, aug, y).
+
+    Parameters
+    ----------
+    base_subset     : Subset(full_ds, indices)
+    aug_feats_all   : (len(full_ds), N_AUG_FEATURES) float32 array - all valid
+    subset_indices  : 1-D array of dataset-level indices (e.g., train_idx)
+    """
+
+    def __init__(self, base_subset, aug_feats_all: np.ndarray, subset_indices: np.ndarray):
+        self.base = base_subset
+        self.aug_feats_all = aug_feats_all
+        self.indices = subset_indices
+
+    def __len__(self) -> int:
+        return len(self.indices)
+
+    def __getitem__(self, i):
+        x, _, _, y = self.base[i]
+        aug = torch.from_numpy(self.aug_feats_all[self.indices[i]].copy())
+        return x, aug, y
+
+
+class GPUTensorLoader:
+    """
+    Stores entire split (x, aug, y) as contiguous GPU tensors and iterates
+    over shuffled mini-batches with zero Python/DataLoader overhead.
+
+    For a 37K-param model the GPU executes a batch in ~0.3 ms;
+    standard multiprocess DataLoader on Windows adds ~5-10 ms per batch.
+    Pre-loading the ~24 MB dataset onto VRAM eliminates this bottleneck
+    and typically gives 8-15x higher GPU utilisation.
+
+    Parameters
+    ----------
+    full_ds        : HouseholdDataset
+    indices        : dataset-level indices for this split
+    aug_feats_all  : (len(full_ds), N_AUG_FEATURES) float32 numpy array
+    batch_size     : mini-batch size
+    shuffle        : shuffle every epoch
+    drop_last      : drop the last incomplete batch
+    device         : target device (should be CUDA)
+    """
+
+    def __init__(
+        self,
+        full_ds,
+        indices: np.ndarray,
+        aug_feats_all: np.ndarray,
+        batch_size: int,
+        shuffle: bool,
+        drop_last: bool,
+        device: torch.device,
+    ):
+        self.batch_size = batch_size
+        self.shuffle = shuffle
+        self.drop_last = drop_last
+        self.device = device
+        N = len(indices)
+
+        # Build x: (N, seq_len, 1)  — pull power windows directly from numpy
+        abs_idx = indices + full_ds.start  # absolute row indices
+        seq_len = full_ds.seq_len if hasattr(full_ds, "seq_len") else 50
+        x_np = np.stack(
+            [full_ds.power_seq[i - seq_len : i] for i in abs_idx], axis=0
+        ).astype(np.float32)[:, :, np.newaxis]  # (N, seq_len, 1)
+
+        # Aug features for this split
+        aug_np = aug_feats_all[indices].astype(np.float32)  # (N, 42)
+
+        # Targets
+        y_np = full_ds.targets[abs_idx].astype(np.float32)  # (N, 6)
+
+        self.x   = torch.from_numpy(x_np).to(device)
+        self.aug = torch.from_numpy(aug_np).to(device)
+        self.y   = torch.from_numpy(y_np).to(device)
+        self.N   = N
+
+    def __len__(self) -> int:
+        if self.drop_last:
+            return self.N // self.batch_size
+        return (self.N + self.batch_size - 1) // self.batch_size
+
+    def __iter__(self):
+        perm = torch.randperm(self.N, device=self.device) if self.shuffle else torch.arange(self.N, device=self.device)
+        n_batches = len(self)
+        for i in range(n_batches):
+            idx = perm[i * self.batch_size : (i + 1) * self.batch_size]
+            yield self.x[idx], self.aug[idx], self.y[idx]
 
 # ── Paths & defaults ──────────────────────────────────────────────────────────
 
@@ -100,11 +197,6 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--split_seed", type=int, default=DEFAULT_SPLIT_SEED)
     p.add_argument("--device", type=str, default="cuda")
     p.add_argument("--num_workers", type=int, default=4)
-    p.add_argument(
-        "--fit_blend",
-        action="store_true",
-        help="Fit per-horizon blend weights on val set after tree training.",
-    )
     p.add_argument("--amp", action="store_true", default=True)
     return p.parse_args()
 
@@ -180,14 +272,13 @@ def run_epoch(
     ctx = torch.enable_grad() if train else torch.inference_mode()
     total, n = 0.0, 0
     with ctx:
-        for x, tf, ps, y in loader:
+        for x, aug, y in loader:  # AugDataset yields (x, aug, y)
             x = x.to(device, non_blocking=True)
-            tf = tf.to(device, non_blocking=True)
-            ps = ps.to(device, non_blocking=True)
+            aug = aug.to(device, non_blocking=True)
             y = y.to(device, non_blocking=True)
             if train and amp_scaler is not None:
                 with torch.amp.autocast("cuda"):
-                    pred, _ = model(x, tf, ps)  # LightTCN returns (pred, repr)
+                    pred, _ = model(x, aug)  # LightTCN(x, aug_feats)
                     loss = (criterion(pred, y) * hw_tensor).mean()
                 optimiser.zero_grad(set_to_none=True)
                 amp_scaler.scale(loss).backward()
@@ -198,7 +289,7 @@ def run_epoch(
                 if scheduler:
                     scheduler.step()
             else:
-                pred, _ = model(x, tf, ps)
+                pred, _ = model(x, aug)
                 loss = (criterion(pred, y) * hw_tensor).mean()
                 if train:
                     optimiser.zero_grad(set_to_none=True)
@@ -216,14 +307,13 @@ def run_epoch(
 def evaluate(model, loader, device) -> dict:
     model.eval()
     preds, trues = [], []
-    for x, tf, ps, y in loader:
+    for x, aug, y in loader:  # AugDataset yields (x, aug, y)
         p, _ = model(
             x.to(device, non_blocking=True),
-            tf.to(device, non_blocking=True),
-            ps.to(device, non_blocking=True),
+            aug.to(device, non_blocking=True),
         )
         preds.append(p.cpu().numpy())
-        trues.append(y.numpy())
+        trues.append(y.cpu().numpy())
     yp = np.concatenate(preds)
     yt = np.concatenate(trues)
     mae_h = np.abs(yt - yp).mean(axis=0).tolist()
@@ -306,14 +396,43 @@ def main():
         load_splits(args.seq_len, args.num_samples, args.split_seed)
     )
 
+    # ── Build AugFeatureBuilder & precompute BEFORE training ─────────────────
+    # The LightTCN trunk now receives aug_feats at every training step.
+    feat_builder = AugFeatureBuilder(full_ds, verbose=True)
+    print("[aug] Precomputing aug features for all valid samples ...")
+    all_aug_feats = feat_builder.build(np.arange(len(full_ds)))  # (N_valid, 42)
+    print(f"[aug] all_aug_feats: {all_aug_feats.shape}  dtype={all_aug_feats.dtype}")
+
+    # ── Wrap splits in AugDataset (yields x, aug, y instead of x, tf, ps, y) ─
+    train_aug_ds = AugDataset(train_ds, all_aug_feats, train_idx)
+    val_aug_ds   = AugDataset(val_ds,   all_aug_feats, val_idx)
+    test_aug_ds  = AugDataset(test_ds,  all_aug_feats, test_idx)
+
     loader_kw = dict(
         batch_size=args.batch_size,
         num_workers=args.num_workers,
         pin_memory=(device.type == "cuda"),
+        persistent_workers=(args.num_workers > 0),
     )
-    train_loader = DataLoader(train_ds, shuffle=True, drop_last=True, **loader_kw)
-    val_loader = DataLoader(val_ds, shuffle=False, **loader_kw)
-    test_loader = DataLoader(test_ds, shuffle=False, **loader_kw)
+
+    if device.type == "cuda":
+        print("[loader] CUDA detected — preloading all splits onto GPU (GPUTensorLoader)")
+        train_loader = GPUTensorLoader(
+            full_ds, train_idx, all_aug_feats, args.batch_size,
+            shuffle=True, drop_last=True, device=device,
+        )
+        val_loader = GPUTensorLoader(
+            full_ds, val_idx, all_aug_feats, args.batch_size,
+            shuffle=False, drop_last=False, device=device,
+        )
+        test_loader = GPUTensorLoader(
+            full_ds, test_idx, all_aug_feats, args.batch_size,
+            shuffle=False, drop_last=False, device=device,
+        )
+    else:
+        train_loader = DataLoader(train_aug_ds, shuffle=True, drop_last=True, **loader_kw)
+        val_loader   = DataLoader(val_aug_ds,   shuffle=False, **loader_kw)
+        test_loader  = DataLoader(test_aug_ds,  shuffle=False, **loader_kw)
 
     # ── Model ─────────────────────────────────────────────────────────────────
     model = LightTCN(
@@ -425,50 +544,34 @@ def main():
     # Use raw_model for everything from here (trees, evaluate)
     model = raw_model
 
-    # ── Neural-only test evaluation ───────────────────────────────────────────
+    # ── Neural-only test evaluation ─────────────────────────────────────────────
     print("\n[eval] Neural-only test metrics:")
     neural_metrics = evaluate(model, test_loader, device)
     store_metrics(
         {}, "LightTCN_neural", *_pred_true_from_loader(model, test_loader, device)
     )
 
-    # ── Build AugFeatureBuilder + fit trees ───────────────────────────────────
-    feat_builder = AugFeatureBuilder(full_ds, verbose=True)
+    # ── Fit tree ensemble ─────────────────────────────────────────────────────
     hf = HybridForecaster(model)
-    hf.fit_trees(feat_builder, full_ds, train_idx, device=device)
+    hf.fit_trees(feat_builder, full_ds, train_idx, all_aug_feats[train_idx], device=device)
 
-    if args.fit_blend:
-        hf.fit_blend_weights(feat_builder, full_ds, val_idx, device=device)
-
-    # ── Evaluate all components on test set ───────────────────────────────────
-    print("\n[eval] Building test aug features …")
-    X_test_aug = feat_builder.build(test_idx)  # (N_test, 56)
+    # ── Evaluate all components on test set ──────────────────────────────
+    X_test_aug = all_aug_feats[test_idx]   # (N_test, 42) - already precomputed
     y_test = feat_builder.build_y(test_idx)  # (N_test, 6)
 
-    print("[eval] Extracting test TCN repr …")
-    R_test = hf._extract_repr(full_ds, test_idx, device)
-    X_test_taug = np.concatenate([X_test_aug, R_test], axis=1)
+    print("[eval] Extracting test TCN repr ...")
+    R_test = hf._extract_repr(full_ds, test_idx, X_test_aug, device)
+    X_test_taug = np.concatenate([X_test_aug, R_test], axis=1)  # (N_test, 106)
 
     results = {}
 
     # Neural-only
-    pred_n = _pred_n_np(model, full_ds, test_idx, device)
+    pred_n = _pred_n_np(model, full_ds, test_idx, all_aug_feats[test_idx], device)
     store_metrics(results, "LightTCN (neural)", y_test, pred_n)
 
-    # tree_plain
-    pred_p = np.stack([hf.tree_plain[h].predict(X_test_aug) for h in range(6)], axis=1)
-    store_metrics(results, "tree_plain (56 feats)", y_test, pred_p)
-
-    # tree_aug (56 + repr)
+    # tree_aug (42 aug feats + 64 TCN repr = 106 features)
     pred_a = np.stack([hf.tree_aug[h].predict(X_test_taug) for h in range(6)], axis=1)
-    store_metrics(results, "tree_aug  (56+repr)", y_test, pred_a)
-
-    # Hybrid blend
-    out = np.zeros_like(y_test)
-    for h in range(6):
-        w = hf.blend_w[h]
-        out[:, h] = w[0] * pred_n[:, h] + w[1] * pred_p[:, h] + w[2] * pred_a[:, h]
-    store_metrics(results, "Hybrid (blend)", y_test, out)
+    store_metrics(results, "tree_aug (aug+repr)", y_test, pred_a)
 
     print_table(results)
     # ── Sklearn baselines ──────────────────────────────────────────────────────────
@@ -479,7 +582,6 @@ def main():
 
     from sklearn.ensemble import (
         ExtraTreesRegressor,
-        GradientBoostingRegressor,
         HistGradientBoostingRegressor,
         RandomForestRegressor,
     )
@@ -491,6 +593,17 @@ def main():
     rows_test = np.asarray(test_idx, dtype=np.intp) + full_ds.start
     current = full_ds.power_seq[rows_test].reshape(-1, 1).repeat(6, axis=1)
     store_metrics(results, "Persistence", y_bl_test, current)
+
+    # tree_plain — HistGBM on aug features only (no TCN repr); shows value of repr
+    print("[baselines] Fitting tree_plain (aug feats only, no repr) (6x) …")
+    hgb_kw = dict(max_iter=300, max_depth=6, learning_rate=0.05, l2_regularization=0.1, random_state=42)
+    plain_preds = np.zeros_like(y_test)
+    y_train_full = feat_builder.build_y(train_idx)
+    for h in range(6):
+        plain_preds[:, h] = HistGradientBoostingRegressor(**hgb_kw).fit(
+            all_aug_feats[train_idx], y_train_full[:, h]
+        ).predict(X_test_aug)
+    store_metrics(results, "tree_plain (aug only)", y_test, plain_preds)
 
     print("[baselines] Fitting Ridge …")
     store_metrics(
@@ -546,43 +659,12 @@ def main():
         .predict(X_bl_test),
     )
 
-    print("[baselines] Fitting HistGBM (6×) …")
-    hgb_preds = np.zeros_like(y_bl_test)
-    for h in range(6):
-        hgb_preds[:, h] = (
-            HistGradientBoostingRegressor(
-                max_iter=300,
-                max_depth=6,
-                learning_rate=0.05,
-                l2_regularization=0.1,
-                random_state=42,
-            )
-            .fit(X_bl_train, y_bl_train[:, h])
-            .predict(X_bl_test)
-        )
-    store_metrics(results, "HistGBM", y_bl_test, hgb_preds)
-
-    print("[baselines] Fitting GBM (6×) …")
-    gbm_preds = np.zeros_like(y_bl_test)
-    for h in range(6):
-        gbm_preds[:, h] = (
-            GradientBoostingRegressor(
-                n_estimators=200,
-                max_depth=4,
-                learning_rate=0.05,
-                subsample=0.8,
-                random_state=42,
-            )
-            .fit(X_bl_train, y_bl_train[:, h])
-            .predict(X_bl_test)
-        )
-    store_metrics(results, "GBM", y_bl_test, gbm_preds)
-
-    print_table(results)
-    # ── Save ──────────────────────────────────────────────────────────────────
+    # ── Save model early — before optional baselines ─────────────────────────
     hf.save(run_dir / "hybrid.pkl")
     (run_dir / "eval_results.json").write_text(json.dumps(results, indent=2))
-    print(f"\n[done] Results saved to {run_dir}")
+    print(f"\n[done] Model saved to {run_dir}")
+
+    print_table(results)
 
 
 # ── Helpers for extracting numpy predictions ──────────────────────────────────
@@ -592,25 +674,33 @@ def main():
 def _pred_true_from_loader(model, loader, device):
     model.eval()
     preds, trues = [], []
-    for x, tf, ps, y in loader:
-        p, _ = model(x.to(device), tf.to(device), ps.to(device))
+    for x, aug, y in loader:  # AugDataset yields (x, aug, y)
+        p, _ = model(x.to(device), aug.to(device))
         preds.append(p.cpu().numpy())
-        trues.append(y.numpy())
+        trues.append(y.cpu().numpy())
     return np.concatenate(preds), np.concatenate(trues)
 
 
 @torch.inference_mode()
-def _pred_n_np(model, ds, indices, device, batch_size=1024) -> np.ndarray:
-    """Neural predictions for arbitrary ds indices, returns (N, 6)."""
-    from torch.utils.data import DataLoader, Subset
+def _pred_n_np(model, full_ds, indices, aug_feats_np: np.ndarray, device, batch_size=2048) -> np.ndarray:
+    """Neural predictions for arbitrary ds indices, returns (N, 6).
 
+    aug_feats_np: (len(indices), N_AUG_FEATURES) - already indexed for `indices`
+    """
     model.eval()
-    loader = DataLoader(
-        Subset(ds, indices), batch_size=batch_size, shuffle=False, num_workers=0
-    )
+    # Build x tensor directly from numpy — avoids slow per-sample __getitem__ loop
+    abs_idx = np.asarray(indices) + full_ds.start
+    seq_len = full_ds.seq_len if hasattr(full_ds, "seq_len") else 50
+    x_np = np.stack(
+        [full_ds.power_seq[i - seq_len : i] for i in abs_idx], axis=0
+    ).astype(np.float32)[:, :, np.newaxis]  # (N, seq_len, 1)
+    x_t   = torch.from_numpy(x_np)
+    aug_t = torch.from_numpy(aug_feats_np.astype(np.float32))
+
     out = []
-    for x, tf, ps, _ in loader:
-        p, _ = model(x.to(device), tf.to(device), ps.to(device))
+    for bi in range(0, len(indices), batch_size):
+        sl = slice(bi, min(bi + batch_size, len(indices)))
+        p, _ = model(x_t[sl].to(device), aug_t[sl].to(device))
         out.append(p.cpu().numpy())
     return np.concatenate(out)
 

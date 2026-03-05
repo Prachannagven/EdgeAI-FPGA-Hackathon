@@ -256,8 +256,7 @@ els.append(
         44,
         1050,
         18,
-        "37,558 neural params (frozen)  ·  12× HistGBM trees (frozen)  ·  "
-        "6 blend weights (fixed)  ·  RF ≈ 29 min",
+        "41,654 neural params (frozen)  ·  6× HistGBM trees  (tree_aug only)  ·  RF ≈ 29 min",
         fs=13,
         color=C_DIM,
         align="center",
@@ -325,11 +324,9 @@ els.append(
     )
 )
 
-# 4 arrows fanning out
+# 2 arrows fanning out
 y_fan = y + 74
 els.append(arrow("a_b2x", 180, y_fan, [[0, 0], [0, 34]], C_BUFFER_S))
-els.append(arrow("a_b2t", 355, y_fan, [[0, 0], [0, 34]], C_BUFFER_S))
-els.append(arrow("a_b2s", 530, y_fan, [[0, 0], [0, 34]], C_BUFFER_S))
 els.append(arrow("a_b2f", RC, y_fan, [[0, 0], [0, 34]], C_BUFFER_S))
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -355,44 +352,6 @@ els.append(
     )
 )
 
-# --- time_feats ---
-els.append(
-    rect("tfeats", 255, ey, 175, 60, C_EXTRACT_S, C_EXTRACT_BG, bound_text="tfeats_t")
-)
-els.append(
-    text(
-        "tfeats_t",
-        260,
-        ey + 5,
-        165,
-        50,
-        "time_feats (1, 6)\nsin/cos(hr,dow,mon)",
-        fs=12,
-        color="#92400e",
-        align="center",
-        container="tfeats",
-    )
-)
-
-# --- power_stats ---
-els.append(
-    rect("pstats", 455, ey, 175, 60, C_EXTRACT_S, C_EXTRACT_BG, bound_text="pstats_t")
-)
-els.append(
-    text(
-        "pstats_t",
-        460,
-        ey + 5,
-        165,
-        50,
-        "power_stats (1, 4)\navg hr/day/wk/mon",
-        fs=12,
-        color="#92400e",
-        align="center",
-        container="pstats",
-    )
-)
-
 # --- on-the-fly features (tall box, right column) ---
 feat_h = 290
 els.append(rect("feats", RX, ey, RW, feat_h, C_FEAT_S, C_FEAT_BG, bound_text="feats_t"))
@@ -404,7 +363,7 @@ els.append(
         RW - 20,
         feat_h - 12,
         "ON-THE-FLY FEATURE EXTRACTION\n"
-        "56 scalars · computed per timestep from buffer\n"
+        "42 scalars · computed per timestep from buffer\n"
         "\n"
         " 1  Last 5 values  [p(t−4)…p(t)]          → (5)\n"
         " 2  Lag deltas  Δ₁, Δ₅, Δ₁₅, Δ₃₀          → (4)\n"
@@ -412,10 +371,11 @@ els.append(
         " 4  Rolling stds   4 windows (15…1440 min) → (4)\n"
         " 5  Power stats    avg at hr/day/wk/mon    → (4)\n"
         " 6  Cyclic time    sin/cos(hr,dow,mon)     → (6)\n"
-        " 7  FFT(256-pt)    top-16 amplitudes       → (16)\n"
-        " 8  FFT(1440-pt)   top-8 amplitudes        → (8)\n"
+        " 7  Autocorr    4 lags (5-30, 15-60, …)   → (4)\n"
+        " 8  Range       rolling max−min [30,360,1440 min]  → (3)\n"
+        " 9  EMA         α=[0.1, 0.3, 0.7]         → (3)\n"
         "───────────────────────────────────────\n"
-        "                    aug_feats → (1, 56)",
+        "                    aug_feats → (1, 42)",
         fs=12,
         color="#0c4a6e",
         align="left",
@@ -660,7 +620,7 @@ els.append(
         cat_y + 5,
         NW - 20,
         cat_h - 10,
-        "CONCAT  (0 params)   cat([pool(128), time(6), stats(4), shortcut(2)])  → (1, 140)",
+        "CONCAT  (0 params)   cat([pool(128), aug_feats(42), shortcut(2)])  → (1, 172)",
         fs=12,
         color="#374151",
         align="center",
@@ -668,34 +628,38 @@ els.append(
     )
 )
 
-# dashed arrows: time_feats & power_stats → concat (skip connections)
+# dashed arrow: aug_feats from feature branch → concat (right-to-left cross-column)
+# Horizontal from RC (right col center) offset left to NC, arriving at cat_y mid
+_feats2cat_dx = NC - RC
+_feats2cat_dy = cat_y + cat_h // 2 - (feat_bot + 2)
 els.append(
     arrow(
-        "a_tf2cat",
-        342,
-        ey + 62,
-        [[0, 0], [0, cat_y - ey - 60]],
-        C_ARROW_SKIP,
-        sw=1,
+        "a_feats2cat",
+        RC,
+        feat_bot + 2,
+        [[0, 0], [0, _feats2cat_dy // 2], [_feats2cat_dx, _feats2cat_dy]],
+        C_FEAT_S,
+        sw=1.5,
         style="dashed",
     )
 )
 els.append(
-    arrow(
-        "a_ps2cat",
-        542,
-        ey + 62,
-        [[0, 0], [0, cat_y - ey - 60]],
-        C_ARROW_SKIP,
-        sw=1,
-        style="dashed",
+    text(
+        "lbl_feats2cat",
+        NC + 15,
+        feat_bot + 30,
+        120,
+        15,
+        "aug_feats (1,42) →",
+        fs=10,
+        color=C_FEAT_S,
     )
 )
 
 # arrow cat → trunk
 cat_bot = cat_y + cat_h + 2
 els.append(arrow("a_cat2trk", NC, cat_bot, [[0, 0], [0, 18]], C_POOL_S))
-els.append(text("dim_cat", NC + 10, cat_bot, 80, 15, "(1, 140)", fs=11, color=C_DIM))
+els.append(text("dim_cat", NC + 10, cat_bot, 80, 15, "(1, 172)", fs=11, color=C_DIM))
 
 # ════════════════════════════════════════════════════════════════════════════
 #  SHARED TRUNK
@@ -712,8 +676,8 @@ els.append(
         trk_y + 5,
         NW - 20,
         trk_h - 10,
-        "SHARED TRUNK  (26,688 params)  →  repr (1, 64)\n"
-        " Linear(140→128)   W:[128,140] b:[128]   18,048p   (1,140)→(1,128)\n"
+        "SHARED TRUNK  (30,784 params)  →  repr (1, 64)\n"
+        " Linear(172→128)   W:[128,172] b:[128]   22,144p   (1,172)→(1,128)\n"
         " LayerNorm(128)                              256p\n"
         " GELU → Dropout(0.1)\n"
         " Linear(128→64)    W:[64,128]  b:[64]     8,256p   (1,128)→(1,64)\n"
@@ -791,31 +755,8 @@ els.append(
     )
 )
 
-# --- tree_plain ---
-tp_y = trk_y
-tp_h = 100
-els.append(rect("tplain", RX, tp_y, RW, tp_h, C_TREE_S, C_TREE_BG, bound_text="tp_t"))
-els.append(
-    text(
-        "tp_t",
-        RX + 10,
-        tp_y + 5,
-        RW - 20,
-        tp_h - 10,
-        "tree_plain  ·  6× HistGradientBoostingRegressor\n"
-        "Input: aug_feats (1, 56) only\n"
-        "\n"
-        "max_iter=300  max_depth=6  lr=0.05  l2=0.1\n"
-        "6 independent .predict()  →  pred_plain (1, 6)",
-        fs=11,
-        color="#374151",
-        align="left",
-        container="tplain",
-    )
-)
-
-# --- tree_aug ---
-ta_y = tp_y + tp_h + 22
+# --- tree_aug (aligns with trunk, no tree_plain) ---
+ta_y = trk_y
 ta_h = 112
 els.append(rect("taug", RX, ta_y, RW, ta_h, C_TREE_S, C_TREE_BG, bound_text="ta_t"))
 els.append(
@@ -826,8 +767,8 @@ els.append(
         RW - 20,
         ta_h - 10,
         "tree_aug  ·  6× HistGradientBoostingRegressor\n"
-        "Input: cat([aug_feats, repr]) = (1, 120)\n"
-        "             ── 56 ── + ── 64 ──\n"
+        "Input: cat([aug_feats, repr]) = (1, 106)\n"
+        "             ── 42 ── + ── 64 ──\n"
         "Trees see learned neural temporal patterns\n"
         "\n"
         "6 independent .predict()  →  pred_aug (1, 6)",
@@ -840,34 +781,20 @@ els.append(
 
 ta_mid_y = ta_y + ta_h // 2
 
-# ── dashed arrow: features (aug_feats) → tree_plain ─────
-# from bottom of features box → top of tree_plain
+# ── dashed arrow: aug_feats → tree_aug (main feature feed) ───────────────
 els.append(
     arrow(
-        "a_f2tp",
+        "a_f2ta",
         RC,
         feat_bot + 2,
-        [[0, 0], [0, tp_y - feat_bot - 4]],
+        [[0, 0], [0, ta_y - feat_bot - 4]],
         C_FEAT_S,
         sw=1.5,
         style="dashed",
     )
 )
 els.append(
-    text("dim_aug", RC + 10, feat_bot + 20, 80, 15, "(1, 56)", fs=11, color=C_DIM)
-)
-
-# dashed arrow: features → tree_aug (via the right rail)
-els.append(
-    arrow(
-        "a_f2ta",
-        RC + 80,
-        feat_bot + 2,
-        [[0, 0], [0, ta_y - feat_bot - 4]],
-        C_FEAT_S,
-        sw=1,
-        style="dashed",
-    )
+    text("dim_aug", RC + 10, feat_bot + 20, 80, 15, "(1, 42)", fs=11, color=C_DIM)
 )
 
 # ── repr arrow: trunk → tree_aug (horizontal cross-connection) ─────
@@ -903,7 +830,7 @@ els.append(
 # ════════════════════════════════════════════════════════════════════════════
 #  PARALLEL NOTE  (between branches)
 # ════════════════════════════════════════════════════════════════════════════
-note_y = tp_y + tp_h + 5
+note_y = ta_y + 5
 els.append(
     text(
         "note_par",
@@ -918,117 +845,41 @@ els.append(
 )
 
 # ════════════════════════════════════════════════════════════════════════════
-#  BLEND
+#  OUTPUT  (direct from tree_aug — no blend layer)
 # ════════════════════════════════════════════════════════════════════════════
-# Three prediction arrows converge to blend
 ta_bot = ta_y + ta_h + 2
-blend_y = max(hd_bot, ta_bot) + 35
-blend_h = 145
-blend_x = 120
-blend_w = 960
+hd_bot_ref = hd_bot
 
+# pred_neural label (training-only signal, not used in final prediction)
 els.append(
-    rect(
-        "blend",
-        blend_x,
-        blend_y,
-        blend_w,
-        blend_h,
-        C_BLEND_S,
-        C_BLEND_BG,
-        sw=2,
-        bound_text="blend_t",
+    arrow(
+        "a_hd2pn", NC - 60, hd_bot_ref, [[0, 0], [0, 22]], C_HEAD_S, sw=2
     )
 )
 els.append(
     text(
-        "blend_t",
-        blend_x + 15,
-        blend_y + 5,
-        blend_w - 30,
-        blend_h - 10,
-        "BLEND  ·  per-horizon weighted average  ·  18 fixed weights (6 horizons × 3 sources)\n"
-        "\n"
-        "For each horizon h:   pred[h]  =  w[h,0] × pred_neural[h]\n"
-        "                                 + w[h,1] × pred_plain[h]\n"
-        "                                 + w[h,2] × pred_aug[h]\n"
-        "\n"
-        "Constraints: w[h,·] ≥ 0 , Σ w[h,·] = 1  (pre-optimised via SLSQP on val MAE)\n"
-        "\n"
-        "Learned weights:  5min  [0.06, 0.49, 0.45]    30min [0.00, 0.38, 0.62]\n"
-        "                  1hr   [0.00, 0.38, 0.62]    1day  [0.00, 1.00, 0.00]",
-        fs=11,
-        color="#374151",
-        align="left",
-        container="blend",
+        "lbl_pn", NC - 50, hd_bot_ref + 5, 180, 30,
+        "pred_neural (1,6)\n[used for repr training only]",
+        fs=10, color=C_DIM,
     )
 )
 
-# arrows into blend
+# arrow from tree_aug directly to output
+out_y = max(hd_bot_ref + 60, ta_bot + 35)
 els.append(
     arrow(
-        "a_hd2bl", NC - 60, hd_bot, [[0, 0], [0, blend_y - hd_bot - 2]], C_HEAD_S, sw=2
-    )
-)
-els.append(
-    text(
-        "lbl_pn", NC - 50, hd_bot + 5, 120, 15, "pred_neural (1,6)", fs=11, color=C_DIM
-    )
-)
-
-els.append(
-    arrow(
-        "a_tp2bl",
-        RC - 40,
-        tp_y + tp_h + 2,
-        [[0, 0], [0, blend_y - tp_y - tp_h - 4]],
-        C_TREE_S,
-        sw=1.5,
-    )
-)
-els.append(
-    text(
-        "lbl_pp",
-        RC - 30,
-        tp_y + tp_h + 8,
-        120,
-        15,
-        "pred_plain (1,6)",
-        fs=11,
-        color=C_DIM,
-    )
-)
-
-els.append(
-    arrow(
-        "a_ta2bl",
-        RC + 40,
+        "a_ta2out",
+        RC,
         ta_bot,
-        [[0, 0], [0, blend_y - ta_bot - 2]],
+        [[0, 0], [0, out_y - ta_bot - 2]],
         C_TREE_S,
-        sw=1.5,
-    )
-)
-els.append(
-    text("lbl_pa", RC + 50, ta_bot + 5, 120, 15, "pred_aug (1,6)", fs=11, color=C_DIM)
-)
-
-# ════════════════════════════════════════════════════════════════════════════
-#  OUTPUT
-# ════════════════════════════════════════════════════════════════════════════
-blend_bot = blend_y + blend_h + 2
-els.append(
-    arrow(
-        "a_bl2out",
-        blend_x + blend_w // 2,
-        blend_bot,
-        [[0, 0], [0, 22]],
-        C_BLEND_S,
         sw=2,
     )
 )
+els.append(
+    text("lbl_pa", RC + 10, ta_bot + 5, 120, 15, "pred_aug (1,6)", fs=11, color=C_DIM)
+)
 
-out_y = blend_bot + 26
 els.append(ellipse("output", 350, out_y, 300, 58, C_OUT_S, C_OUT_BG, sw=3))
 els.append(
     text(
@@ -1037,7 +888,7 @@ els.append(
         out_y + 8,
         250,
         42,
-        "FINAL PREDICTION\npred_hybrid (1, 6)  [kW]",
+        "FINAL PREDICTION\npred_aug (1, 6)  [kW]",
         fs=14,
         color="#ffffff",
         align="center",
@@ -1069,10 +920,9 @@ els.append(
         RX,
         out_y + 5,
         RW,
-        55,
+        45,
         "Inference latency ≈ 1–2 ms (GPU)\n"
-        "  Neural forward:   ~0.5 ms\n"
-        "  tree_plain:       ~0.2 ms  ‖ parallel\n"
+        "  Neural forward:   ~0.5 ms  (repr only)\n"
         "  tree_aug:         ~0.3 ms  (after repr)",
         fs=11,
         color=C_DIM,

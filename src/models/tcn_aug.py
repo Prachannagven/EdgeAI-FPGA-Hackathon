@@ -10,34 +10,38 @@ LightTCN (neural branch):
     MultiScalePool (tuned for T=50) → shared trunk → repr_64
     Forward returns (pred_6, repr_64) so tree_aug can consume the repr.
 
-AugFeatureBuilder (rich scalar features — 56 total):
+AugFeatureBuilder (rich scalar features — 42 total):
     • last-5 raw power values              (5)  — micro-pattern / persistence
     • lag deltas Δ1, Δ5, Δ15, Δ30         (4)  — momentum at multiple scales
     • rolling means for 9 windows          (9)  — 5 min … 1 day
     • rolling stds for 4 windows           (4)  — volatility / noise level
     • power_stats (avg_hr/day/week/month)  (4)  — long-range context
     • cyclic time features                 (6)  — hour, dow, month
-    • top-16 Fourier amps (256-step win)  (16)  — sub-hourly periodicity
-    • top-8  Fourier amps (1440-step win)  (8)  — daily periodicity
+    • autocorr at lags [5,15,30,60]        (4)  — periodicity proxy (no FFT)
+    • rolling range (max-min) [30,360,1440](3)  — amplitude / swing
+    • EMA at α=[0.1, 0.3, 0.7]            (3)  — trend at 3 time-scales
     ─────────────────────────────────────────
-    Total                                  56
+    Total                                  42
+
+All 42 aug features are fed into both:
+    • LightTCN trunk (replacing separate time_feats / power_stats args)
+    • tree_aug input (42 aug + 64 repr = 106 features)
 
 HybridForecaster:
-    tree_plain : 6× HistGBM on AugFeatures (56)
-                 → captures tabular structure without neural overhead
-    tree_aug   : 6× HistGBM on AugFeatures (56) + TCN repr (64) = 120 features
-                 → tree gets access to learned temporal patterns
-    blend      : per-horizon weights [w_neural, w_plain, w_aug] summing to 1
-                 default: equal thirds
+    tree_aug   : 6× HistGBM on AugFeatures (42) + TCN repr (64) = 106 features
+                 → tree exploits learned temporal structure from the TCN
+    blend      : per-horizon weights [w_neural, w_aug] summing to 1
+                 default: 50/50
                  optional: fit on val set via fit_blend_weights()
 
 Full pipeline
 -------------
-1. Train LightTCN with the standard neural training loop (see train_aug.py).
-2. Call hf.fit_trees(feat_builder, ds, train_idx, device=device).
-3. Optionally call hf.fit_blend_weights(feat_builder, ds, val_idx, device).
-4. hf.predict_np(x, time_feats, power_stats, aug_feats) for inference.
-5. hf.save(path) / HybridForecaster.load(path) for persistence.
+1. Build AugFeatureBuilder(ds) — precomputes all rolling stats.
+2. Train LightTCN via train_aug.py (aug_feats fed to trunk every step).
+3. Call hf.fit_trees(feat_builder, ds, train_idx, aug_feats_train, device).
+4. Optionally hf.fit_blend_weights(feat_builder, ds, val_idx, aug_feats_val, device).
+5. hf.predict_np(x, aug_feats) for inference.
+6. hf.save(path) / HybridForecaster.load(path) for persistence.
 """
 
 import pickle
@@ -65,17 +69,21 @@ _MEAN_WINDOWS = [5, 10, 15, 30, 60, 180, 360, 720, 1440]  # 9 rolling means (ste
 _STD_WINDOWS = [15, 60, 360, 1440]  # 4 rolling stds
 _LAG_DELTAS = [1, 5, 15, 30]  # lag differences
 _LAST_N = 5  # raw recent values
-_FOURIER_WINS = [(256, 16), (1440, 8)]  # (window, top_k)
+_AUTOCORR_LAGS = [(5, 30), (15, 60), (30, 60), (60, 120)]  # (lag, window) → 4 features
+_RANGE_WINDOWS = [30, 360, 1440]  # rolling max-min → 3 features
+_EMA_ALPHAS = [0.1, 0.3, 0.7]  # exponential MA decay rates → 3 features
 
 N_AUG_FEATURES = (
-    _LAST_N
-    + len(_LAG_DELTAS)
-    + len(_MEAN_WINDOWS)
-    + len(_STD_WINDOWS)
+    _LAST_N  # 5
+    + len(_LAG_DELTAS)  # 4
+    + len(_MEAN_WINDOWS)  # 9
+    + len(_STD_WINDOWS)  # 4
     + 4  # power_stats
-    + 6  # time_feats
-    + sum(k for _, k in _FOURIER_WINS)
-)  # = 56
+    + 6  # cyclic time feats
+    + len(_AUTOCORR_LAGS)  # 4
+    + len(_RANGE_WINDOWS)  # 3
+    + len(_EMA_ALPHAS)  # 3
+)  # = 42
 
 
 # ── Multi-scale pool tuned for T=50 ──────────────────────────────────────────
@@ -135,9 +143,10 @@ class LightTCN(nn.Module):
 
     Forward signature
     -----------------
-    x           (B, T, 1)   normalised power window (T = seq_len)
-    time_feats  (B, 6)      cyclic time encoding at current step
-    power_stats (B, 4)      rolling power averages from external buffer
+    x          (B, T, 1)            normalised power window (T = seq_len)
+    aug_feats  (B, n_aug_feats)     full 42-feature aug vector (includes
+                                    time encoding, power stats, rolling
+                                    stats, autocorr, range, EMA)
 
     Returns
     -------
@@ -156,8 +165,7 @@ class LightTCN(nn.Module):
         num_blocks: int = N_BLOCKS,
         kernel_size: int = 3,
         repr_dim: int = REPR_DIM,
-        n_time_feats: int = 6,
-        n_power_stats: int = 4,
+        n_aug_feats: int = N_AUG_FEATURES,
         fnn_hidden: int = 128,
         dropout: float = 0.1,
     ):
@@ -170,8 +178,7 @@ class LightTCN(nn.Module):
             num_blocks=num_blocks,
             kernel_size=kernel_size,
             repr_dim=repr_dim,
-            n_time_feats=n_time_feats,
-            n_power_stats=n_power_stats,
+            n_aug_feats=n_aug_feats,
             fnn_hidden=fnn_hidden,
             dropout=dropout,
         )
@@ -185,7 +192,7 @@ class LightTCN(nn.Module):
 
         # ── Shortcut: [current_val, last_delta] (2 scalars) ──────────────────
         n_shortcut = 2
-        fnn_in = pool_dim + n_time_feats + n_power_stats + n_shortcut
+        fnn_in = pool_dim + n_shortcut + n_aug_feats
 
         # ── Shared trunk → repr_dim ───────────────────────────────────────────
         self.trunk = nn.Sequential(
@@ -217,8 +224,7 @@ class LightTCN(nn.Module):
     def forward(
         self,
         x: torch.Tensor,  # (B, T, 1)
-        time_feats: torch.Tensor,  # (B, 6)
-        power_stats: torch.Tensor,  # (B, 4)
+        aug_feats: torch.Tensor,  # (B, n_aug_feats)
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Returns (pred: B×6,  repr: B×repr_dim)."""
         x_t = x.permute(0, 2, 1)  # (B, 1, T)
@@ -228,9 +234,10 @@ class LightTCN(nn.Module):
 
         tcn_out = self.tcn(x_aug)  # (B, hidden, T)
         pool = self.ms_pool(tcn_out)  # (B, pool_dim)
-        shortcut = torch.cat([x_t[:, 0, -1:], delta1[:, 0, -1:]], dim=-1)  # (B,2)
+        shortcut = torch.cat([x_t[:, 0, -1:], delta1[:, 0, -1:]], dim=-1)  # (B, 2)
 
-        fused = torch.cat([pool, time_feats, power_stats, shortcut], dim=-1)
+        # pool(128) + shortcut(2) + aug_feats(42) = 172
+        fused = torch.cat([pool, shortcut, aug_feats], dim=-1)
         repr_ = self.trunk(fused)  # (B, repr_dim)
         pred = torch.cat([h(repr_) for h in self.heads], dim=-1)  # (B, 6)
         return pred, repr_
@@ -257,8 +264,7 @@ class LightTCN(nn.Module):
             "num_blocks",
             "kernel_size",
             "repr_dim",
-            "n_time_feats",
-            "n_power_stats",
+            "n_aug_feats",
             "fnn_hidden",
             "dropout",
         }
@@ -318,6 +324,34 @@ class AugFeatureBuilder:
             ]
         )
 
+        # Autocorrelations at key lags  (N_total, 4)
+        # Each: pearson corr of s[t] vs s[t-lag] over a rolling window
+        self._autocorrs = np.column_stack(
+            [
+                s.rolling(win).corr(s.shift(lag)).fillna(0).to_numpy(dtype=np.float32)
+                for (lag, win) in _AUTOCORR_LAGS
+            ]
+        )
+
+        # Rolling range = max - min  (N_total, 3)
+        self._ranges = np.column_stack(
+            [
+                (
+                    s.rolling(w, min_periods=1).max()
+                    - s.rolling(w, min_periods=1).min()
+                ).to_numpy(dtype=np.float32)
+                for w in _RANGE_WINDOWS
+            ]
+        )
+
+        # Exponential moving averages  (N_total, 3)
+        self._emas = np.column_stack(
+            [
+                s.ewm(alpha=a, adjust=False).mean().to_numpy(dtype=np.float32)
+                for a in _EMA_ALPHAS
+            ]
+        )
+
         if verbose:
             print(
                 f"[AugFeatureBuilder] Ready  "
@@ -337,7 +371,7 @@ class AugFeatureBuilder:
 
         Returns
         -------
-        X : (N, N_AUG_FEATURES=56) float32
+        X : (N, N_AUG_FEATURES=42) float32
         """
         ds = self._ds
         idx = np.asarray(ds_indices, dtype=np.intp) + ds.start  # absolute row indices
@@ -368,22 +402,15 @@ class AugFeatureBuilder:
         # ── 6. Cyclic time features ───────────────────────────────────────────
         parts.append(ds.time_feats[idx])  # (N, 6)
 
-        # ── 7. Fourier amplitudes ─────────────────────────────────────────────
-        # For each (window, top_k) pair, stack raw power segments then batch-FFT.
-        # Amplitudes normalised by DC so the feature is scale-invariant.
-        for win, top_k in _FOURIER_WINS:
-            # Build (N, win) matrix of power segments ending at t  ─ vectorised
-            segs = np.stack(
-                [ds.power_seq[idx - win + 1 + t] for t in range(win)], axis=1
-            )  # (N, win)  — ~ms for 70k rows
-            amps = np.abs(np.fft.rfft(segs, axis=1))  # (N, win//2+1)
-            dc = np.maximum(amps[:, :1], 1e-6)
-            amps = (amps / dc).astype(np.float32)
+        # ── 7. Autocorr at key lags ───────────────────────────────────────────
+        # Autocorr at key lags (lag, window) pairs
+        parts.append(self._autocorrs[idx])  # (N, 4)
 
-            # Top-k by amplitude, independent per sample
-            top_idx = np.argpartition(amps, -top_k, axis=1)[:, -top_k:]
-            top_amps = np.take_along_axis(amps, top_idx, axis=1)
-            parts.append(top_amps)  # (N, top_k)
+        # Rolling range = max - min over [30, 360, 1440] steps
+        parts.append(self._ranges[idx])  # (N, 3)
+
+        # Exponential moving averages at alpha=[0.1, 0.3, 0.7]
+        parts.append(self._emas[idx])  # (N, 3)
 
         return np.concatenate(parts, axis=1).astype(np.float32)
 
@@ -398,35 +425,25 @@ class AugFeatureBuilder:
 
 class HybridForecaster:
     """
-    Combines LightTCN with two HistGBM tree ensembles:
+    Combines LightTCN with one HistGBM tree ensemble:
 
-        tree_plain : 6× HistGBM on AugFeatures (56)
-                     → pure tabular model; fast, interpretable, no neural overhead
-        tree_aug   : 6× HistGBM on AugFeatures (56) + TCN repr (64) = 120 features
-                     → tree exploits learned temporal structure from the TCN
+        tree_aug   : 6x HistGBM on AugFeatures (42) + TCN repr (64) = 106 features
+                     -> tree exploits learned temporal structure from the TCN
 
-    Final prediction per horizon h:
-        pred[h] = w[h,0]*neural[h] + w[h,1]*tree_plain[h] + w[h,2]*tree_aug[h]
-
-    Blend weights are equal (1/3 each) by default.
-    Call fit_blend_weights() after fit_trees() to optimise them on the val set
-    via constrained least-squares (non-negative, sum-to-one per horizon).
+    Final prediction for horizon h:
+        pred[h] = tree_aug[h](aug_feats ++ tcn_repr)
 
     Typical usage
     -------------
     hf = HybridForecaster(light_tcn)
-    hf.fit_trees(feat_builder, ds, train_idx, device=device)
-    hf.fit_blend_weights(feat_builder, ds, val_idx, device=device)  # optional
-    preds = hf.predict_np(x, tf, ps, aug_feats)
+    hf.fit_trees(feat_builder, ds, train_idx, aug_feats_train, device=device)
+    preds = hf.predict_np(x, aug_feats)
     hf.save(run_dir / "hybrid.pkl")
     """
 
     def __init__(self, neural: LightTCN):
         self.neural = neural
-        self.tree_plain = None  # list[HistGBR], len=6, one per horizon
         self.tree_aug = None  # list[HistGBR], len=6, one per horizon
-        # blend_w[h] = [w_neural, w_plain, w_aug]  (sums to 1 per horizon)
-        self.blend_w = np.full((len(HORIZONS), 3), 1 / 3, dtype=np.float32)
 
     # ── Internal helper: extract TCN trunk repr for a set of samples ──────────
 
@@ -435,26 +452,34 @@ class HybridForecaster:
         self,
         ds,
         indices: np.ndarray,
+        aug_feats_np: np.ndarray,  # (len(indices), N_AUG_FEATURES)
         device: torch.device,
-        batch_size: int = 1024,
+        batch_size: int = 2048,
     ) -> np.ndarray:
-        """Run LightTCN (eval mode) over `indices`, return (N, repr_dim) repr."""
-        from torch.utils.data import DataLoader, Subset
+        """Run LightTCN (eval mode) over `indices`, return (N, repr_dim) repr.
 
+        Builds x directly from ds.power_seq to avoid slow per-sample
+        __getitem__ calls.  aug_feats_np must be pre-indexed for `indices`.
+        """
         self.neural.eval().to(device)
-        loader = DataLoader(
-            Subset(ds, indices),
-            batch_size=batch_size,
-            shuffle=False,
-            num_workers=0,
-            pin_memory=(device.type == "cuda"),
-        )
+
+        # Build x tensor directly from the power sequence array
+        abs_idx = np.asarray(indices) + ds.start
+        seq_len = ds.seq_len if hasattr(ds, "seq_len") else 50
+        x_np = np.stack(
+            [ds.power_seq[i - seq_len : i] for i in abs_idx], axis=0
+        ).astype(np.float32)[
+            :, :, np.newaxis
+        ]  # (N, seq_len, 1)
+        x_t = torch.from_numpy(x_np)
+        aug_t = torch.from_numpy(aug_feats_np.astype(np.float32))
+
         out = []
-        for x, tf, ps, _ in loader:
+        for bi in range(0, len(indices), batch_size):
+            sl = slice(bi, min(bi + batch_size, len(indices)))
             _, r = self.neural(
-                x.to(device, non_blocking=True),
-                tf.to(device, non_blocking=True),
-                ps.to(device, non_blocking=True),
+                x_t[sl].to(device, non_blocking=True),
+                aug_t[sl].to(device, non_blocking=True),
             )
             out.append(r.cpu().numpy())
         return np.concatenate(out, axis=0)  # (N, repr_dim)
@@ -463,24 +488,25 @@ class HybridForecaster:
 
     def fit_trees(
         self,
-        feat_builder: AugFeatureBuilder,
+        feat_builder: "AugFeatureBuilder",
         ds,
         train_idx: np.ndarray,
+        aug_feats_train: np.ndarray,  # (len(train_idx), N_AUG_FEATURES)
         device: torch.device | None = None,
         hgb_kwargs: dict | None = None,
     ) -> None:
         """
-        Extract aug features + TCN repr for all training samples, then fit:
-            • tree_plain on X_aug           (56 features)
-            • tree_aug   on X_aug + repr    (120 features)
+        Extract TCN repr for all training samples, then fit:
+            tree_aug on X_aug (42) + repr (64) = 106 features
 
         Parameters
         ----------
-        feat_builder : AugFeatureBuilder built on ds
-        ds           : HouseholdDataset with seq_len == LightTCN.seq_len
-        train_idx    : dataset-level indices (train split)
-        device       : torch device for repr extraction (defaults to cpu)
-        hgb_kwargs   : override default HistGBM hyperparameters
+        feat_builder     : AugFeatureBuilder built on ds  (for build_y)
+        ds               : HouseholdDataset
+        train_idx        : dataset-level indices (train split)
+        aug_feats_train  : precomputed (N, 42) aug features for train_idx
+        device           : torch device for repr extraction
+        hgb_kwargs       : override default HistGBM hyperparameters
         """
         from sklearn.ensemble import HistGradientBoostingRegressor as HGBR
 
@@ -495,131 +521,56 @@ class HybridForecaster:
         if hgb_kwargs:
             hgb_kw.update(hgb_kwargs)
 
-        print("\n[HybridForecaster] Building aug features (train) …")
-        X_aug = feat_builder.build(train_idx)  # (N, 56)
         y_train = feat_builder.build_y(train_idx)  # (N, 6)
 
-        print("[HybridForecaster] Extracting TCN repr (train) …")
-        R_train = self._extract_repr(ds, train_idx, device)  # (N, repr_dim)
-        X_tree_aug = np.concatenate([X_aug, R_train], axis=1)  # (N, 120)
+        print("[HybridForecaster] Extracting TCN repr (train) ...")
+        R_train = self._extract_repr(ds, train_idx, aug_feats_train, device)
+        X_tree_aug = np.concatenate([aug_feats_train, R_train], axis=1)  # (N, 106)
 
-        self.tree_plain = []
         self.tree_aug = []
         for h_idx, hname in enumerate(HORIZON_NAMES):
-            print(f"  [tree_plain] Fitting {hname} …")
-            m_p = HGBR(**hgb_kw)
-            m_p.fit(X_aug, y_train[:, h_idx])
-            self.tree_plain.append(m_p)
-
-            print(f"  [tree_aug  ] Fitting {hname} …")
+            print(f"  [tree_aug] Fitting {hname} ...")
             m_a = HGBR(**hgb_kw)
             m_a.fit(X_tree_aug, y_train[:, h_idx])
             self.tree_aug.append(m_a)
 
-        print("[HybridForecaster] Both tree ensembles ready.")
+        print("[HybridForecaster] Tree ensemble ready.")
 
-    # ── Blend weight optimisation ─────────────────────────────────────────────
-
-    def fit_blend_weights(
-        self,
-        feat_builder: AugFeatureBuilder,
-        ds,
-        val_idx: np.ndarray,
-        device: torch.device | None = None,
-    ) -> None:
-        """
-        For each horizon independently, find weights [w_n, w_p, w_a] that
-        minimise MAE on the val set subject to: weights >= 0, sum == 1.
-        Results stored in self.blend_w.
-        """
-        from scipy.optimize import minimize
-        from torch.utils.data import DataLoader, Subset
-
-        device = device or torch.device("cpu")
-        print("\n[HybridForecaster] Fitting blend weights on val set …")
-
-        X_aug = feat_builder.build(val_idx)  # (N, 56)
-        y_val = feat_builder.build_y(val_idx)  # (N, 6)
-        R_val = self._extract_repr(ds, val_idx, device)  # (N, repr_dim)
-        X_taug = np.concatenate([X_aug, R_val], axis=1)  # (N, 120)
-
-        # Neural val predictions
-        self.neural.eval()
-        loader = DataLoader(
-            Subset(ds, val_idx),
-            batch_size=1024,
-            shuffle=False,
-            num_workers=0,
-        )
-        with torch.inference_mode():
-            preds_n = np.concatenate(
-                [
-                    self.neural(x.to(device), tf.to(device), ps.to(device))[0]
-                    .cpu()
-                    .numpy()
-                    for x, tf, ps, _ in loader
-                ],
-                axis=0,
-            )  # (N, 6)
-
-        for h in range(len(HORIZONS)):
-            P = np.stack(
-                [
-                    preds_n[:, h],
-                    self.tree_plain[h].predict(X_aug),
-                    self.tree_aug[h].predict(X_taug),
-                ],
-                axis=1,
-            )  # (N, 3)
-
-            res = minimize(
-                fun=lambda w: float(np.mean(np.abs(P @ w - y_val[:, h]))),
-                x0=np.array([1 / 3, 1 / 3, 1 / 3]),
-                method="SLSQP",
-                constraints={"type": "eq", "fun": lambda w: float(w.sum() - 1)},
-                bounds=[(0.0, 1.0)] * 3,
-                options={"ftol": 1e-6},
-            )
-            self.blend_w[h] = res.x.astype(np.float32)
-            print(
-                f"  {HORIZON_NAMES[h]:>8s}  "
-                f"w=[neural={self.blend_w[h,0]:.3f}, "
-                f"plain={self.blend_w[h,1]:.3f}, "
-                f"aug={self.blend_w[h,2]:.3f}]"
-            )
-
-    # ── Inference ─────────────────────────────────────────────────────────────
+    # ── Inference ──────────────────────────────────────────────────────────────
 
     @torch.inference_mode()
     def predict_np(
         self,
         x: torch.Tensor,  # (B, seq_len, 1)
-        time_feats: torch.Tensor,  # (B, 6)
-        power_stats: torch.Tensor,  # (B, 4)
-        aug_feats: np.ndarray,  # (B, 56)
+        aug_feats: np.ndarray,  # (B, N_AUG_FEATURES)
         device: torch.device | None = None,
     ) -> np.ndarray:  # (B, 6)
-        """Full blended forward pass. Returns numpy (B, 6) in normalised space."""
+        """Full forward pass via tree_aug. Returns numpy (B, 6) in normalised space."""
         device = device or next(self.neural.parameters()).device
         self.neural.eval()
 
-        pred_n, repr_ = self.neural(
-            x.to(device), time_feats.to(device), power_stats.to(device)
+        aug_t = (
+            torch.from_numpy(aug_feats)
+            if isinstance(aug_feats, np.ndarray)
+            else aug_feats
         )
-        pred_n = pred_n.cpu().numpy()  # (B, 6)
-        repr_ = repr_.cpu().numpy()  # (B, repr_dim)
+        _, repr_ = self.neural(x.to(device), aug_t.to(device))
+        repr_np = repr_.cpu().numpy()  # (B, repr_dim)
 
-        X_taug = np.concatenate([aug_feats, repr_], axis=1)  # (B, 120)
-
-        out = np.zeros((len(pred_n), len(HORIZONS)), dtype=np.float32)
-        for h in range(len(HORIZONS)):
-            w = self.blend_w[h]
-            out[:, h] = (
-                w[0] * pred_n[:, h]
-                + w[1] * self.tree_plain[h].predict(aug_feats)
-                + w[2] * self.tree_aug[h].predict(X_taug)
-            )
-        return out
+        X_taug = np.concatenate(
+            [
+                (
+                    aug_feats
+                    if isinstance(aug_feats, np.ndarray)
+                    else aug_feats.cpu().numpy()
+                ),
+                repr_np,
+            ],
+            axis=1,
+        )
+        return np.stack(
+            [self.tree_aug[h].predict(X_taug) for h in range(len(HORIZONS))], axis=1
+        )
 
     # ── Persistence ───────────────────────────────────────────────────────────
 
@@ -628,13 +579,11 @@ class HybridForecaster:
         state = {
             "tcn_state_dict": self.neural.state_dict(),
             "tcn_config": self.neural.get_config(),
-            "tree_plain": self.tree_plain,
             "tree_aug": self.tree_aug,
-            "blend_w": self.blend_w,
         }
         with open(path, "wb") as f:
             pickle.dump(state, f)
-        print(f"[HybridForecaster] Saved → {path}")
+        print(f"[HybridForecaster] Saved -> {path}")
 
     @classmethod
     def load(cls, path: str | Path) -> "HybridForecaster":
@@ -643,8 +592,6 @@ class HybridForecaster:
         neural = LightTCN.from_config(state["tcn_config"])
         neural.load_state_dict(state["tcn_state_dict"])
         hf = cls(neural)
-        hf.tree_plain = state["tree_plain"]
         hf.tree_aug = state["tree_aug"]
-        hf.blend_w = state["blend_w"]
-        print(f"[HybridForecaster] Loaded ← {path}")
+        print(f"[HybridForecaster] Loaded <- {path}")
         return hf
