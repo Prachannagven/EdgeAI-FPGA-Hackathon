@@ -57,6 +57,7 @@ module gelu_pwl (
     logic signed [7:0]  y_comb;
 
     always_comb begin
+        product = '0;  // default to avoid latch
         if (x_in <= BP0) begin
             // Segment 0: y = 0
             y_comb = 8'sd0;

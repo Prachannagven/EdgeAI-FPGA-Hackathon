@@ -21,7 +21,7 @@
 //   N_MACS    : number of parallel MAC units (default 64)
 //   ACC_WIDTH : accumulator bit-width per MAC (default 20)
 // ============================================================================
-
+ 
 module mac_array #(
     parameter int N_MACS    = 64,
     parameter int ACC_WIDTH = 20

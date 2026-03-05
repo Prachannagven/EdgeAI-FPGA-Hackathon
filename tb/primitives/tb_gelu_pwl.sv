@@ -45,13 +45,18 @@ module tb_gelu_pwl;
     task automatic check(input string name,
                          input logic signed [7:0] expected,
                          input int tolerance);
+        int y_ext, exp_ext;
         @(posedge clk); // wait for registered output
         #1;
+        y_ext   = $signed(y_out);
+        exp_ext = $signed(expected);
+        $display("[DBG] %s: x_in=%0d y_out=%0d valid=%0b expected=%0d tol=%0d",
+                 name, x_in, y_out, valid_out, expected, tolerance);
         if (valid_out !== 1'b1) begin
             $display("[FAIL] %s: valid_out not asserted", name);
             fail_count++;
-        end else if (y_out >= expected - tolerance[7:0] &&
-                     y_out <= expected + tolerance[7:0]) begin
+        end else if (y_ext >= exp_ext - tolerance &&
+                     y_ext <= exp_ext + tolerance) begin
             $display("[PASS] %s: y_out = %0d (expected ~%0d, tol ±%0d)",
                      name, y_out, expected, tolerance);
             pass_count++;
@@ -68,9 +73,9 @@ module tb_gelu_pwl;
         $display("========================================");
 
         rst_n = 0; en = 0; x_in = 0;
-        @(posedge clk); @(posedge clk);
+        @(posedge clk); #1; @(posedge clk); #1;
         rst_n = 1;
-        @(posedge clk);
+        @(posedge clk); #1;
 
         // ── Segment 0: x ≤ −3.0 → y = 0 ────────────────────────────────
         // x = −4.0 → int = −64

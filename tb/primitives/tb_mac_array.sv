@@ -74,16 +74,15 @@ module tb_mac_array;
         // Reset
         rst_n = 0; clr = 0; en = 0; b_broadcast = 0;
         for (int i = 0; i < N; i++) a_vec[i] = 0;
-        @(posedge clk); @(posedge clk);
+        @(posedge clk); #1; @(posedge clk); #1;
         rst_n = 1;
-        @(posedge clk);
+        @(posedge clk); #1;
 
         // Test 1: Clear
         clr = 1;
-        @(posedge clk);
+        @(posedge clk); #1;
         clr = 0;
-        @(posedge clk);
-        #1;
+        @(posedge clk); #1;
         begin
             int all_zero = 1;
             for (int i = 0; i < N; i++) begin
@@ -100,7 +99,7 @@ module tb_mac_array;
 
         // Test 2: Matrix-vector product — stream K elements
         clr = 1;
-        @(posedge clk);
+        @(posedge clk); #1;
         clr = 0;
 
         en = 1;
@@ -109,13 +108,12 @@ module tb_mac_array;
             for (int n = 0; n < N; n++) begin
                 a_vec[n] = W[n][k];
             end
-            @(posedge clk);
+            @(posedge clk); #1;
         end
         en = 0;
 
         // Wait one cycle for last MAC to register
-        @(posedge clk);
-        #1;
+        @(posedge clk); #1;
 
         for (int n = 0; n < N; n++) begin
             if (acc_vec[n] === ACC_W'(expected[n])) begin

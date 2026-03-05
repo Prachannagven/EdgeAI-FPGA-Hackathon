@@ -6,3 +6,9 @@ __pycache__
 data
 
 model_weights
+
+obj_dir
+
+*.hex
+
+mem
