@@ -1,0 +1,8 @@
+22:57:30 INFO  : Launching XSCT server: xsct -n  -interactive /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/temp_xsdb_launch_script.tcl
+22:57:37 INFO  : XSCT server has started successfully.
+22:57:37 INFO  : plnx-install-location is set to ''
+22:57:37 INFO  : Successfully done setting XSCT server connection channel  
+22:57:38 INFO  : Successfully done setting workspace for the tool. 
+22:57:38 INFO  : Successfully done query RDI_DATADIR 
+22:57:39 INFO  : Registering command handlers for Vitis TCF services
+23:01:03 INFO  : Connected to target on host '127.0.0.1' and port '3121'.

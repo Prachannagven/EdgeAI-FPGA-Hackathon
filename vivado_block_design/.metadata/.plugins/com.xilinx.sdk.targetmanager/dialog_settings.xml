@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item value="Auto Detect" key="hello_uart_vitis-device"/>
+	<item value="" key="hello_uart_vitis-bmmFile"/>
+	<item value="false" key="hello_uart_vitis-skip_rev_check"/>
+	<item value="hello_uart_vitis" key="programfpga.sdxproject"/>
+	<item value="Local" key="hello_uart_vitis-target"/>
+	<item value="false" key="hello_uart_vitis-partial_bit"/>
+	<item value="_ide/bitstream/design_1_wrapper.bit" key="hello_uart_vitis-bitFile"/>
+</section>

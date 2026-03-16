@@ -1,0 +1,1363 @@
+TRACE::2026-03-15.22:58:58::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:58:58::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:58:58::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:05::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:05::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:05::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:05::SCWPlatform::Do not have an existing db opened. 
+TRACE::2026-03-15.22:59:08::SCWPlatform::Opened new HwDB with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	""
+}
+TRACE::2026-03-15.22:59:08::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper"
+		}]
+}
+TRACE::2026-03-15.22:59:08::SCWPlatform::Boot application domains not present, creating them
+TRACE::2026-03-15.22:59:08::SCWDomain::checking for install qemu data   : 
+TRACE::2026-03-15.22:59:08::SCWDomain:: Using the QEMU Data from install at  : /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/
+TRACE::2026-03-15.22:59:08::SCWDomain:: Using the QEMU args  from install at  : /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2026-03-15.22:59:08::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:08::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:08::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:08::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:08::SCWPlatform::Boot application domain added for zynq_fsbl
+TRACE::2026-03-15.22:59:08::SCWPlatform::Generating the sources  .
+TRACE::2026-03-15.22:59:08::SCWBDomain::Generating boot domain sources.
+TRACE::2026-03-15.22:59:08::SCWBDomain:: Generating the zynq_fsbl Application.
+TRACE::2026-03-15.22:59:08::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:08::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:08::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:08::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:08::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2026-03-15.22:59:08::SCWMssOS::No sw design opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::mss does not exists at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::Creating sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::Adding the swdes entry, created swdb /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::updating the scw layer changes to swdes at   /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::Writing mss at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:08::SCWMssOS::Completed writing the mss file at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp
+TRACE::2026-03-15.22:59:08::SCWMssOS::Picking up changes from newly written mss file into SCW Layer. 
+TRACE::2026-03-15.22:59:08::SCWMssOS::Updated the changes from newly written mss file into SCW Layer. 
+TRACE::2026-03-15.22:59:08::SCWBDomain::Completed writing the mss file at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp
+TRACE::2026-03-15.22:59:20::SCWPlatform::Generating sources Done.
+TRACE::2026-03-15.22:59:20::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:20::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:20::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:20::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:20::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:20::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:20::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:20::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:20::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:20::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:20::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss||
+
+KEYINFO::2026-03-15.22:59:21::SCWMssOS::Could not open the swdb for /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+KEYINFO::2026-03-15.22:59:21::SCWMssOS::Could not open the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+ERROR: [Hsi 55-1558] Software Design /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss is not found
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Cleared the swdb table entry
+TRACE::2026-03-15.22:59:21::SCWMssOS::No sw design opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::mss exists loading the mss file  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Opened the sw design from mss  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Adding the swdes entry /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2026-03-15.22:59:21::SCWMssOS::updating the scw layer about changes
+TRACE::2026-03-15.22:59:21::SCWMssOS::Opened the sw design.  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"zynq_fsbl",
+			"sysDefaultDom":	"",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"zynq_fsbl",
+			"sysDefaultDom":	"",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+TRACE::2026-03-15.22:59:21::SCWDomain::checking for install qemu data   : 
+TRACE::2026-03-15.22:59:21::SCWDomain:: Using the QEMU Data from install at  : /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/
+TRACE::2026-03-15.22:59:21::SCWDomain:: Using the QEMU args  from install at  : /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::No sw design opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::mss does not exists at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Creating sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Adding the swdes entry, created swdb /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss with des name /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::updating the scw layer changes to swdes at   /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Writing mss at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Completed writing the mss file at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp
+TRACE::2026-03-15.22:59:21::SCWMssOS::Picking up changes from newly written mss file into SCW Layer. 
+TRACE::2026-03-15.22:59:21::SCWMssOS::Updated the changes from newly written mss file into SCW Layer. 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"standalone_domain",
+			"sysDefaultDom":	"standalone_domain",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"standalone_domain",
+					"domainDispName":	"standalone on ps7_cortexa9_0",
+					"domainDesc":	"standalone_domain",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"",
+					"compatibleApp":	"hello_world",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Completed writing the mss file at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp
+TRACE::2026-03-15.22:59:21::SCWMssOS::Forcing BSP Sources regeneration.
+LOG::2026-03-15.22:59:21::SCWPlatform::Started generating the artifacts platform design_1_wrapper
+TRACE::2026-03-15.22:59:21::SCWPlatform::Sanity checking of platform is completed
+LOG::2026-03-15.22:59:21::SCWPlatform::Started generating the artifacts for system configuration design_1_wrapper
+LOG::2026-03-15.22:59:21::SCWSystem::Checking the domain zynq_fsbl
+LOG::2026-03-15.22:59:21::SCWSystem::Doing application build for :  zynq_fsbl
+TRACE::2026-03-15.22:59:21::SCWBDomain::Not a forced makefile updation, No changes are present. 
+TRACE::2026-03-15.22:59:21::SCWDomain::Skipping the build for domain :  zynq_fsbl
+LOG::2026-03-15.22:59:21::SCWSystem::Checking the domain standalone_domain
+LOG::2026-03-15.22:59:21::SCWSystem::Not a boot domain 
+LOG::2026-03-15.22:59:21::SCWSystem::Started Processing the domain standalone_domain
+TRACE::2026-03-15.22:59:21::SCWDomain::Generating domain artifcats
+TRACE::2026-03-15.22:59:21::SCWMssOS::Generating standalone artifcats
+TRACE::2026-03-15.22:59:21::SCWMssOS::Copying the qemu file from  /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt To /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/qemu/
+TRACE::2026-03-15.22:59:21::SCWMssOS::Copying the qemu file from  /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt To /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/standalone_domain/qemu/
+TRACE::2026-03-15.22:59:21::SCWMssOS:: Copying the user libraries. 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+KEYINFO::2026-03-15.22:59:21::SCWMssOS::Could not open the swdb for /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+KEYINFO::2026-03-15.22:59:21::SCWMssOS::Could not open the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+ERROR: [Hsi 55-1558] Software Design /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss is not found
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Cleared the swdb table entry
+TRACE::2026-03-15.22:59:21::SCWMssOS::No sw design opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::mss exists loading the mss file  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Opened the sw design from mss  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Adding the swdes entry /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss with des name system_0
+TRACE::2026-03-15.22:59:21::SCWMssOS::updating the scw layer about changes
+TRACE::2026-03-15.22:59:21::SCWMssOS::Opened the sw design.  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Completed writing the mss file at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp
+TRACE::2026-03-15.22:59:21::SCWMssOS::Mss edits present, copying mssfile into export location /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::bsp generated is upto date with the mss file. Skipping bsp generation.
+TRACE::2026-03-15.22:59:21::SCWMssOS::BSP is already built. skipping the bsp build ... 
+TRACE::2026-03-15.22:59:21::SCWDomain::Skipping the build for domain :  standalone_domain
+TRACE::2026-03-15.22:59:21::SCWMssOS::skipping the bsp build ... 
+TRACE::2026-03-15.22:59:21::SCWMssOS::Copying to export directory.
+TRACE::2026-03-15.22:59:21::SCWMssOS:: Checking if to create the Supporting Applications
+TRACE::2026-03-15.22:59:21::SCWMssOS:: No Linux domain exists, trying to generate FSBL 
+TRACE::2026-03-15.22:59:21::SCWMssOS:: Completed Standalone Artifacts creation 
+LOG::2026-03-15.22:59:21::SCWSystem::Completed Processing the domain standalone_domain
+LOG::2026-03-15.22:59:21::SCWSystem::Completed Processing the sysconfig design_1_wrapper
+LOG::2026-03-15.22:59:21::SCWPlatform::Completed generating the artifacts for system configuration design_1_wrapper
+TRACE::2026-03-15.22:59:21::SCWPlatform::Started preparing the platform 
+TRACE::2026-03-15.22:59:21::SCWSystem::Writing the bif file for system config design_1_wrapper
+TRACE::2026-03-15.22:59:21::SCWSystem::dir created 
+TRACE::2026-03-15.22:59:21::SCWSystem::Writing the bif 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Started writing the spfm file 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Started writing the xpfm file 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Completed generating the platform
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"standalone_domain",
+			"sysDefaultDom":	"standalone_domain",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"standalone_domain",
+					"domainDispName":	"standalone on ps7_cortexa9_0",
+					"domainDesc":	"standalone_domain",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"1eb34047af53d34e088f25e5f5c953ff",
+					"compatibleApp":	"hello_world",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+KEYINFO::2026-03-15.22:59:21::SCWPlatform::updated the xpfm file.
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"standalone_domain",
+			"sysDefaultDom":	"standalone_domain",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"standalone_domain",
+					"domainDispName":	"standalone on ps7_cortexa9_0",
+					"domainDesc":	"standalone_domain",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"1eb34047af53d34e088f25e5f5c953ff",
+					"compatibleApp":	"hello_world",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"standalone_domain",
+			"sysDefaultDom":	"standalone_domain",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"standalone_domain",
+					"domainDispName":	"standalone on ps7_cortexa9_0",
+					"domainDesc":	"standalone_domain",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"1eb34047af53d34e088f25e5f5c953ff",
+					"compatibleApp":	"hello_world",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+LOG::2026-03-15.22:59:21::SCWPlatform::Started generating the artifacts platform design_1_wrapper
+TRACE::2026-03-15.22:59:21::SCWPlatform::Sanity checking of platform is completed
+LOG::2026-03-15.22:59:21::SCWPlatform::Started generating the artifacts for system configuration design_1_wrapper
+LOG::2026-03-15.22:59:21::SCWSystem::Started Processing the domain standalone_domain
+TRACE::2026-03-15.22:59:21::SCWDomain::Generating domain artifcats
+TRACE::2026-03-15.22:59:21::SCWMssOS::Generating standalone artifcats
+TRACE::2026-03-15.22:59:21::SCWMssOS::Copying the qemu file from  /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt To /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/qemu/
+TRACE::2026-03-15.22:59:21::SCWMssOS::Copying the qemu file from  /opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt To /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/standalone_domain/qemu/
+TRACE::2026-03-15.22:59:21::SCWMssOS:: Copying the user libraries. 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::Completed writing the mss file at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp
+TRACE::2026-03-15.22:59:21::SCWMssOS::Mss edits present, copying mssfile into export location /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::bsp generated is upto date with the mss file. Skipping bsp generation.
+TRACE::2026-03-15.22:59:21::SCWMssOS::BSP is already built. skipping the bsp build ... 
+TRACE::2026-03-15.22:59:21::SCWDomain::Building the domain as part of full build :  standalone_domain
+TRACE::2026-03-15.22:59:21::SCWMssOS::skipping the bsp build ... 
+TRACE::2026-03-15.22:59:21::SCWMssOS::Copying to export directory.
+TRACE::2026-03-15.22:59:21::SCWMssOS:: Checking if to create the Supporting Applications
+TRACE::2026-03-15.22:59:21::SCWMssOS:: No Linux domain exists, trying to generate FSBL 
+TRACE::2026-03-15.22:59:21::SCWMssOS:: Completed Standalone Artifacts creation 
+LOG::2026-03-15.22:59:21::SCWSystem::Completed Processing the domain standalone_domain
+LOG::2026-03-15.22:59:21::SCWSystem::Completed Processing the sysconfig design_1_wrapper
+LOG::2026-03-15.22:59:21::SCWPlatform::Completed generating the artifacts for system configuration design_1_wrapper
+TRACE::2026-03-15.22:59:21::SCWPlatform::Started preparing the platform 
+TRACE::2026-03-15.22:59:21::SCWSystem::Writing the bif file for system config design_1_wrapper
+TRACE::2026-03-15.22:59:21::SCWSystem::dir created 
+TRACE::2026-03-15.22:59:21::SCWSystem::Writing the bif 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Started writing the spfm file 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Started writing the xpfm file 
+TRACE::2026-03-15.22:59:21::SCWPlatform::Completed generating the platform
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to open the hw design at /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA given /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA absoulate path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform::DSA directory /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Platform Path /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/hw/design_1_wrapper.xsa
+TRACE::2026-03-15.22:59:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Trying to set the existing hwdb with name design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Opened existing hwdb design_1_wrapper_0
+TRACE::2026-03-15.22:59:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-03-15.22:59:21::SCWMssOS::Checking the sw design at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWMssOS::DEBUG:  swdes dump  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss|system_0||
+/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-03-15.22:59:21::SCWMssOS::Sw design exists and opened at  /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/ps7_cortexa9_0/standalone_domain/bsp/system.mss
+TRACE::2026-03-15.22:59:21::SCWWriter::formatted JSON is {
+	"platformName":	"design_1_wrapper",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"design_1_wrapper",
+	"platHandOff":	"/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/design_1_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"platFsblTarget":	"ps7_cortexa9_0",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"design_1_wrapper",
+	"systems":	[{
+			"systemName":	"design_1_wrapper",
+			"systemDesc":	"design_1_wrapper",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"design_1_wrapper",
+			"sysActiveDom":	"standalone_domain",
+			"sysDefaultDom":	"standalone_domain",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"bf88f926dcce4c49d72896bfa6221e3a",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.2", "xilrsa:1.5"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"standalone_domain",
+					"domainDispName":	"standalone on ps7_cortexa9_0",
+					"domainDesc":	"standalone_domain",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"/opt/Xilinx_2019_2/Vitis/2019.2/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.1",
+					"mssFile":	"",
+					"md5Digest":	"1eb34047af53d34e088f25e5f5c953ff",
+					"compatibleApp":	"hello_world",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+KEYINFO::2026-03-15.22:59:21::SCWPlatform::updated the xpfm file.
