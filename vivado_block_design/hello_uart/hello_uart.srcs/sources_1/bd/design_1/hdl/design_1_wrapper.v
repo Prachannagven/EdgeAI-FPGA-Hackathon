@@ -1,7 +1,7 @@
 //Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2019.2 (lin64) Build 2708876 Wed Nov  6 21:39:14 MST 2019
-//Date        : Sun Mar 15 22:27:21 2026
+//Date        : Tue Mar 17 15:32:53 2026
 //Host        : pranav-inspirion-linux running 64-bit Ubuntu 25.10
 //Command     : generate_target design_1_wrapper.bd
 //Design      : design_1_wrapper

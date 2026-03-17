@@ -6,3 +6,365 @@
 22:57:38 INFO  : Successfully done query RDI_DATADIR 
 22:57:39 INFO  : Registering command handlers for Vitis TCF services
 23:01:03 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:15:48 INFO  : Launching XSCT server: xsct -n  -interactive /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/temp_xsdb_launch_script.tcl
+18:15:54 INFO  : Registering command handlers for Vitis TCF services
+18:15:55 INFO  : XSCT server has started successfully.
+18:15:55 INFO  : Successfully done setting XSCT server connection channel  
+18:15:56 INFO  : plnx-install-location is set to ''
+18:15:56 INFO  : Successfully done setting workspace for the tool. 
+18:15:56 INFO  : Successfully done query RDI_DATADIR 
+18:33:51 ERROR : (XSDB Server)Terminated
+
+14:27:01 INFO  : Launching XSCT server: xsct -n  -interactive /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/temp_xsdb_launch_script.tcl
+14:27:08 INFO  : XSCT server has started successfully.
+14:27:08 INFO  : plnx-install-location is set to ''
+14:27:08 INFO  : Successfully done setting XSCT server connection channel  
+14:27:09 INFO  : Successfully done setting workspace for the tool. 
+14:27:09 INFO  : Successfully done query RDI_DATADIR 
+14:27:12 INFO  : Registering command handlers for Vitis TCF services
+14:29:08 INFO  : Removed '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper' from custom platform repositories.
+14:38:10 INFO  : Checking for BSP changes to sync application flags for project 'uart_testing'...
+14:38:51 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:38:52 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+14:38:52 INFO  : 'jtag frequency' command is executed.
+14:38:52 INFO  : Context for 'APU' is selected.
+14:38:52 INFO  : System reset is completed.
+14:38:55 INFO  : 'after 3000' command is executed.
+14:38:55 INFO  : Context for 'APU' is selected.
+14:38:55 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+14:38:55 INFO  : 'configparams force-mem-access 1' command is executed.
+14:38:55 INFO  : Context for 'APU' is selected.
+14:38:55 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/_ide/psinit/ps7_init.tcl' is done.
+14:38:56 INFO  : 'ps7_init' command is executed.
+14:38:56 INFO  : 'ps7_post_config' command is executed.
+14:38:56 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:38:56 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/Debug/uart_testing.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:38:56 INFO  : 'configparams force-mem-access 0' command is executed.
+14:38:56 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/Debug/uart_testing.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:38:56 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:38:56 INFO  : 'con' command is executed.
+14:38:56 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:38:56 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/systemdebugger_uart_testing_system_standalone.tcl'
+14:40:25 INFO  : Disconnected from the channel tcfchan#3.
+14:40:56 INFO  : Launching XSCT server: xsct -n  -interactive /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/temp_xsdb_launch_script.tcl
+14:41:01 INFO  : XSCT server has started successfully.
+14:41:01 INFO  : Successfully done setting XSCT server connection channel  
+14:41:01 INFO  : plnx-install-location is set to ''
+14:41:01 INFO  : Registering command handlers for Vitis TCF services
+14:41:02 INFO  : Successfully done setting workspace for the tool. 
+14:41:02 INFO  : Successfully done query RDI_DATADIR 
+14:42:22 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:42:22 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+14:42:22 INFO  : 'jtag frequency' command is executed.
+14:42:22 INFO  : Context for 'APU' is selected.
+14:42:22 INFO  : System reset is completed.
+14:42:25 INFO  : 'after 3000' command is executed.
+14:42:25 INFO  : Context for 'APU' is selected.
+14:42:25 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+14:42:25 INFO  : 'configparams force-mem-access 1' command is executed.
+14:42:25 INFO  : Context for 'APU' is selected.
+14:42:25 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/_ide/psinit/ps7_init.tcl' is done.
+14:42:26 INFO  : 'ps7_init' command is executed.
+14:42:26 INFO  : 'ps7_post_config' command is executed.
+14:42:26 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:42:26 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/Debug/uart_testing.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:42:26 INFO  : 'configparams force-mem-access 0' command is executed.
+14:42:26 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/Debug/uart_testing.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:42:26 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:42:26 INFO  : 'con' command is executed.
+14:42:26 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:42:26 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/systemdebugger_uart_testing_system_standalone.tcl'
+14:44:20 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:44:38 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:44:42 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:44:43 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1' command is executed.
+14:44:45 INFO  : FPGA configured successfully with bitstream "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart/design_1_wrapper.bit"
+14:45:44 INFO  : Disconnected from the channel tcfchan#1.
+14:45:44 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:45:45 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+14:45:45 INFO  : 'jtag frequency' command is executed.
+14:45:45 INFO  : Context for 'APU' is selected.
+14:45:45 INFO  : System reset is completed.
+14:45:48 INFO  : 'after 3000' command is executed.
+14:45:48 INFO  : Context for 'APU' is selected.
+14:45:52 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+14:45:52 INFO  : 'configparams force-mem-access 1' command is executed.
+14:45:52 INFO  : Context for 'APU' is selected.
+14:45:52 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/_ide/psinit/ps7_init.tcl' is done.
+14:45:52 INFO  : 'ps7_init' command is executed.
+14:45:52 INFO  : 'ps7_post_config' command is executed.
+14:45:52 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:45:53 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/Debug/uart_testing.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:45:53 INFO  : 'configparams force-mem-access 0' command is executed.
+14:45:53 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/uart_testing/Debug/uart_testing.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:45:53 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:45:53 INFO  : 'con' command is executed.
+14:45:53 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:45:53 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/systemdebugger_uart_testing_system_standalone.tcl'
+14:52:11 INFO  : Successfully done sdx_reload_mss "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/yoink_uart/ps7_cortexa9_0/standalone_domain/bsp/system.mss"
+14:52:52 INFO  : Successfully done sdx_reload_mss "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/yoink_uart/ps7_cortexa9_0/standalone_domain/bsp/system.mss"
+14:52:52 INFO  : No changes in MSS file content so sources will not be generated.
+14:55:12 INFO  : Removed '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper' from custom platform repositories.
+14:55:27 INFO  : Disconnected from the channel tcfchan#2.
+14:57:41 INFO  : Launching XSCT server: xsct -n  -interactive /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/temp_xsdb_launch_script.tcl
+14:57:42 INFO  : Registering command handlers for Vitis TCF services
+14:57:48 INFO  : XSCT server has started successfully.
+14:57:48 INFO  : plnx-install-location is set to ''
+14:57:49 INFO  : Successfully done setting XSCT server connection channel  
+14:57:49 INFO  : Successfully done query RDI_DATADIR 
+14:57:49 INFO  : Successfully done setting workspace for the tool. 
+15:00:39 INFO  : Launching XSCT server: xsct -n  -interactive /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/temp_xsdb_launch_script.tcl
+15:00:39 INFO  : Registering command handlers for Vitis TCF services
+15:00:43 INFO  : XSCT server has started successfully.
+15:00:43 INFO  : Successfully done setting XSCT server connection channel  
+15:00:43 INFO  : plnx-install-location is set to ''
+15:00:43 INFO  : Successfully done setting workspace for the tool. 
+15:00:43 INFO  : Successfully done query RDI_DATADIR 
+15:03:53 INFO  : Successfully done sdx_reload_mss "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/zed/zynq_fsbl/zynq_fsbl_bsp/system.mss"
+15:03:54 INFO  : Successfully done sdx_reload_mss "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/zed/ps7_cortexa9_0/standalone_domain/bsp/system.mss"
+15:05:55 INFO  : Checking for BSP changes to sync application flags for project 'wahoo_uart'...
+15:06:17 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:06:18 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+15:06:18 INFO  : 'jtag frequency' command is executed.
+15:06:18 INFO  : Context for 'APU' is selected.
+15:06:18 INFO  : System reset is completed.
+15:06:21 INFO  : 'after 3000' command is executed.
+15:06:21 INFO  : Context for 'APU' is selected.
+15:06:21 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/zed/export/zed/hw/zed.xsa'.
+15:06:21 INFO  : 'configparams force-mem-access 1' command is executed.
+15:06:21 INFO  : Context for 'APU' is selected.
+15:06:21 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/wahoo_uart/_ide/psinit/ps7_init.tcl' is done.
+15:06:21 INFO  : 'ps7_init' command is executed.
+15:06:21 INFO  : 'ps7_post_config' command is executed.
+15:06:21 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:06:21 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/wahoo_uart/Debug/wahoo_uart.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:06:21 INFO  : 'configparams force-mem-access 0' command is executed.
+15:06:21 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/zed/export/zed/hw/zed.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/wahoo_uart/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/wahoo_uart/Debug/wahoo_uart.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:06:22 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:06:22 INFO  : 'con' command is executed.
+15:06:22 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:06:22 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/debugger_wahoo_uart-default.tcl'
+15:41:24 INFO  : Checking for BSP changes to sync application flags for project 'mywahoo_uart'...
+15:42:06 INFO  : Disconnected from the channel tcfchan#2.
+15:42:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:42:07 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+15:42:07 INFO  : 'jtag frequency' command is executed.
+15:42:07 INFO  : Context for 'APU' is selected.
+15:42:08 INFO  : System reset is completed.
+15:42:11 INFO  : 'after 3000' command is executed.
+15:42:11 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1' command is executed.
+15:42:13 INFO  : FPGA configured successfully with bitstream "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/bitstream/design_1_wrapper.bit"
+15:42:13 INFO  : Context for 'APU' is selected.
+15:42:13 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+15:42:13 INFO  : 'configparams force-mem-access 1' command is executed.
+15:42:13 INFO  : Context for 'APU' is selected.
+15:42:13 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/psinit/ps7_init.tcl' is done.
+15:42:14 INFO  : 'ps7_init' command is executed.
+15:42:14 INFO  : 'ps7_post_config' command is executed.
+15:42:14 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:42:15 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/Debug/mywahoo_uart.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:42:15 INFO  : 'configparams force-mem-access 0' command is executed.
+15:42:15 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1
+fpga -file /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/bitstream/design_1_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/Debug/mywahoo_uart.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:42:15 INFO  : Memory regions updated for context APU
+15:42:15 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:42:15 INFO  : 'con' command is executed.
+15:42:15 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:42:15 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/systemdebugger_mywahoo_uart_system_standalone.tcl'
+15:42:46 INFO  : Checking for BSP changes to sync application flags for project 'mywahoo_uart'...
+15:43:13 INFO  : Disconnected from the channel tcfchan#5.
+15:43:13 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:43:14 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+15:43:14 INFO  : 'jtag frequency' command is executed.
+15:43:14 INFO  : Context for 'APU' is selected.
+15:43:14 INFO  : System reset is completed.
+15:43:17 INFO  : 'after 3000' command is executed.
+15:43:17 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1' command is executed.
+15:43:19 INFO  : FPGA configured successfully with bitstream "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/bitstream/design_1_wrapper.bit"
+15:43:20 INFO  : Context for 'APU' is selected.
+15:43:20 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+15:43:20 INFO  : 'configparams force-mem-access 1' command is executed.
+15:43:20 INFO  : Context for 'APU' is selected.
+15:43:20 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/psinit/ps7_init.tcl' is done.
+15:43:20 INFO  : 'ps7_init' command is executed.
+15:43:20 INFO  : 'ps7_post_config' command is executed.
+15:43:20 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:43:21 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/Debug/mywahoo_uart.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:43:21 INFO  : 'configparams force-mem-access 0' command is executed.
+15:43:21 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1
+fpga -file /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/bitstream/design_1_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/Debug/mywahoo_uart.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:43:21 INFO  : Memory regions updated for context APU
+15:43:21 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:43:21 INFO  : 'con' command is executed.
+15:43:21 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:43:21 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/systemdebugger_mywahoo_uart_system_standalone.tcl'
+15:43:41 INFO  : Disconnected from the channel tcfchan#7.
+15:43:41 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:43:42 INFO  : Jtag cable 'Digilent Zed 210248BD13BD' is selected.
+15:43:42 INFO  : 'jtag frequency' command is executed.
+15:43:42 INFO  : Context for 'APU' is selected.
+15:43:42 INFO  : System reset is completed.
+15:43:45 INFO  : 'after 3000' command is executed.
+15:43:45 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1' command is executed.
+15:43:47 INFO  : FPGA configured successfully with bitstream "/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/bitstream/design_1_wrapper.bit"
+15:43:47 INFO  : Context for 'APU' is selected.
+15:43:47 INFO  : Hardware design information is loaded from '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+15:43:47 INFO  : 'configparams force-mem-access 1' command is executed.
+15:43:47 INFO  : Context for 'APU' is selected.
+15:43:47 INFO  : Sourcing of '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/psinit/ps7_init.tcl' is done.
+15:43:48 INFO  : 'ps7_init' command is executed.
+15:43:48 INFO  : 'ps7_post_config' command is executed.
+15:43:48 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:43:48 INFO  : The application '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/Debug/mywahoo_uart.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:43:48 INFO  : 'configparams force-mem-access 0' command is executed.
+15:43:48 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248BD13BD" && level==0} -index 1
+fpga -file /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/bitstream/design_1_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/mywahoo_uart/Debug/mywahoo_uart.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:43:48 INFO  : Memory regions updated for context APU
+15:43:48 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:43:48 INFO  : 'con' command is executed.
+15:43:48 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:43:48 INFO  : Launch script is exported to file '/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/.sdk/launch_scripts/single_application_debug/systemdebugger_mywahoo_uart_system_standalone.tcl'
+16:09:29 INFO  : Disconnected from the channel tcfchan#8.

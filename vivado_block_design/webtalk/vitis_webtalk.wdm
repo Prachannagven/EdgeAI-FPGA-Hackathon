@@ -20,9 +20,21 @@ clients =
 	{ client_name = "vitis"; 
 		rules = (
 			{
-				context="vitis\\\\application/1773595766000";
-				xml_map="vitis\\\\application/1773595766000";
-				html_map="vitis\\\\application/1773595766000";
+				context="vitis\\\\application/1773739979000";
+				xml_map="vitis\\\\application/1773739979000";
+				html_map="vitis\\\\application/1773739979000";
+				html_format="UnisimStatsStyle";
+			},
+			{
+				context="vitis\\\\application/1773742209000";
+				xml_map="vitis\\\\application/1773742209000";
+				html_map="vitis\\\\application/1773742209000";
+				html_format="UnisimStatsStyle";
+			},
+			{
+				context="vitis\\\\tool/1773743970414";
+				xml_map="vitis\\\\tool/1773743970414";
+				html_map="vitis\\\\tool/1773743970414";
 				html_format="UnisimStatsStyle";
 			}
 		);

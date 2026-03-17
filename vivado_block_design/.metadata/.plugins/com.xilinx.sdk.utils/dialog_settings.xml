@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
+	<item value="/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart" key="sdx_program_fpga_view_bit_bmm_browse_key"/>
 	<item value="/home/pranav/PersonalProjects/EdgeAI-FPGA-Hackathon/vivado_block_design/hello_uart" key="scw_hwspec"/>
 </section>

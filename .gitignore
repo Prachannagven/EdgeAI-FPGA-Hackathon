@@ -12,3 +12,121 @@ obj_dir
 *.hex
 
 mem
+# =========================
+
+# General
+
+# =========================
+
+*.log
+*.jou
+*.str
+*.cache
+*.tmp
+*.bak
+*.swp
+*.swo
+*.pyc
+.DS_Store
+
+# =========================
+
+# Vivado
+
+# =========================
+
+# Build / generated
+
+*.runs/
+*.sim/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.gen/
+*.xpr
+*.Xil/
+*.srcs/sources_1/ip/
+*.srcs/sources_1/bd/*/hdl/
+*.srcs/sources_1/bd/*/hw_handoff/
+*.srcs/sources_1/bd/*/*.bd.bak
+
+# Reports & logs
+
+*.rpt
+*.log
+*.jou
+
+# Bitstreams (optional: keep if you want releases)
+
+*.bit
+*.bin
+
+# =========================
+
+# Vitis
+
+# =========================
+
+# Workspace metadata
+
+.metadata/
+*.log
+
+# Application build outputs
+
+Debug/
+Release/
+*.elf
+*.map
+
+# BSP / platform generated
+
+*/_ide/
+*.sdk/
+*.bsp/
+*.platform/
+*.spr
+
+# Vitis specific
+
+*.xpfm
+*.xsa
+*.ltx
+
+# =========================
+
+# SDK (older Xilinx tools)
+
+# =========================
+
+.sdk/
+*.sdk/
+
+# =========================
+
+# Exported hardware (optional keep)
+
+# =========================
+
+# Uncomment if you want to ignore hardware handoff
+
+# *.xsa
+
+# =========================
+
+# IDE files
+
+# =========================
+
+.vscode/
+.idea/
+
+# =========================
+
+# Linux / temp
+
+# =========================
+
+*~
+nohup.out
+
