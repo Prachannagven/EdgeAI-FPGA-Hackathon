@@ -1,3 +1,3 @@
-from .TCNN_lite import TCNN_lite
+from .tcn import TCNN_lite
 
 __all__ = ["TCNN_lite"]

@@ -1,0 +1,12 @@
+{
+  "n_samples": 180,
+  "n_predictions": 3,
+  "seed": 7,
+  "checkpoints": [
+    99,
+    139,
+    179
+  ],
+  "input_frac": 12,
+  "output_frac": 12
+}
