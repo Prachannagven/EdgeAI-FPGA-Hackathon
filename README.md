@@ -1,0 +1,161 @@
+# EdgeAI FPGA Hackathon
+
+INT16 temporal convolution network inference pipeline for household power forecasting, targeting a Zynq-style PS/PL flow with both simulation and FPGA I/O hooks.
+
+The project currently contains:
+
+- Python model, preprocessing, and quantization flow in `src/`
+- SystemVerilog RTL for the deployed inference path in `rtl_final/`
+- Testbenches and golden-vector generators in `tb/`
+- PS-side UART bridge code in `ps/`
+- Host-side runners in `tools/`
+- Quantized weights and exported metadata in `weights/`
+
+## Current State
+
+The deployed RTL path is functionally aligned with the Python INT16 golden model.
+
+- The strict deterministic SPI top-level testbench now matches exactly through:
+	- replayed TCN input
+	- Block 0 output
+	- Block 1 output
+	- Block 2 output
+	- augmented features
+	- average pool output
+	- final 7-head prediction output
+- The cocotb SPI regression reports `RTL vs Python Golden = 0.0` on all 7 heads for the current short streamed run.
+- The main aug-feature scaling bug in the deployed path has been fixed in `rtl_final/top/system_top_stream.sv`.
+
+## Accuracy Snapshot
+
+There are two different accuracy numbers in this repo, and they measure different things:
+
+- `RTL vs Python Golden`
+	- This is a functional equivalence check.
+	- Expected value is `0.0` if the RTL reproduces the deployed INT16 golden exactly.
+- `MAE vs Actual Future Mean (kW)`
+	- This is model accuracy against real dataset targets.
+	- It can be nonzero even when RTL and Python golden match exactly.
+
+Current verified numbers:
+
+- Offline quantized INT16 reference over the larger evaluation set:
+	- mean MAE about `0.2275 kW`
+	- source: `weights/quantized_weights/quantization_results.json`
+- Current cocotb streamed regression over a short slice (`--windows 70`):
+	- `RTL vs Python Golden` mean: `0.0`
+	- streamed MAE: about `0.3726 kW`
+
+The streamed MAE is higher because it is currently computed over a very small number of captured predictions, so it is much noisier than the offline 5000-sample quantization evaluation.
+
+## Key Architecture
+
+### Deployed path
+
+`system_top_spi`
+-> `system_top_stream_pl`
+-> `system_top_stream`
+-> `stream_proto_ctrl`
+-> `aug_feature_compute`
+-> `inference_top`
+-> TCN backbone + pool + concat + FNN head
+
+### Main RTL areas
+
+- `rtl_final/features/aug_feature_compute.sv`
+	- computes timestamp, delta, lag, and window-stat augmentation features from the streamed normalized window
+- `rtl_final/neural/tcn_backbone_shared.sv`
+	- shared TCN backbone implementation
+- `rtl_final/top/inference_top.sv`
+	- top-level INT16 inference pipeline
+- `rtl_final/top/system_top_stream.sv`
+	- active deployed stream wrapper and parameter wiring
+- `rtl_final/top/system_top_spi.sv`
+	- SPI-facing system top
+
+### Python side
+
+- `src/models/tcn.py`
+	- training/inference model definition and preprocessing helpers
+- `src/quantization/quantize_tcnlite.py`
+	- BN folding, calibration, INT16/INT8 export, integer-only evaluation
+- `tb/golden/gen_spi_vectors.py`
+	- SPI test vector and debug dump generation
+- `tb/cocotb/test_spi_mae.py`
+	- end-to-end streamed SPI validation and MAE reporting
+
+## Verified Test Status
+
+Current verified status from recent debug work:
+
+- `mac`: pass
+- `spi_slave`: pass
+- `avg_pool`: pass
+- `linear_layer`: pass
+- `aug_feature_compute`: pass
+- `stream_proto_ctrl`: pass
+- `inference_top`: pass
+- `system_top_spi`: strict first-inference comparison pass
+
+For the top-level deterministic SPI testbench, the first clean inference matches the golden reference exactly.
+
+## How To Run
+
+### Python / cocotb regression
+
+Use the project virtual environment:
+
+```bash
+/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python tb/cocotb/run_cocotb.py --windows 70
+```
+
+Useful note:
+
+- the cocotb wrapper now scrubs conflicting Xilinx runtime library paths before launching Verilator
+- if Verilator crashes after `$finish` but `sim_build/results.xml` shows a passing test, the runner treats that as success
+
+### Deterministic SPI top-level testbench with XSIM
+
+```bash
+source /tools/Xilinx/Vivado/2019.2/settings64.sh
+bash tb/scripts/sim_spi_tb.sh
+```
+
+This is the best debug path when checking internal stage-by-stage alignment.
+
+### Regenerate quantized weights
+
+```bash
+/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python -m src.quantization.quantize_tcnlite \
+	--checkpoint weights/model_weights/tcnn_lite_20260329_050123/best_model.pt \
+	--shared-backbone-constraints \
+	--save-dir weights/quantized_weights
+```
+
+### Regenerate SPI golden vectors
+
+```bash
+/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python tb/golden/gen_spi_vectors.py \
+	--weights-npz weights/quantized_weights/tcnlite_int16.npz \
+	--meta weights/quantized_weights/tcnlite_int16_meta.json \
+	--out-dir weights/quantized_weights/golden/spi_eval \
+	--n-samples 180 --seed 42 --checkpoints 63
+```
+
+## Known Limitations
+
+- Training-time preprocessing and deployed-time preprocessing are still not identical.
+- The deployed stream path uses 1440-sample rolling z-score normalization per sample before streaming.
+- The deployed aug-feature path computes features from the streamed normalized 64-sample window.
+- That mismatch is currently the main reason the short streamed MAE does not exactly track the larger offline reference metric.
+- Vivado XSIM 2019.2 may report a cosmetic crash after `$finish`.
+- Many generated simulator artifacts are already tracked in git, so `.gitignore` only prevents new untracked clutter; it does not hide already tracked files.
+
+## Practical Summary
+
+If you want the shortest truthful summary of the repo right now:
+
+- the RTL is now matching the deployed Python INT16 golden model exactly
+- the project has a working deterministic top-level SPI debug flow
+- the quantized model export is healthy and the offline INT16 accuracy is good
+- the remaining work is mostly around deployed-preprocessing realism, larger streamed evaluation, and repository cleanup rather than a hard RTL correctness bug

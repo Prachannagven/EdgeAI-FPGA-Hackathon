@@ -1,6 +1,6 @@
 {
   "input_tcn": {
-    "a_frac_bits": 4
+    "a_frac_bits": 2
   },
   "input_aug": {
     "a_frac_bits": 3
@@ -11,19 +11,19 @@
   },
   "tcn.b0.conv2": {
     "w_frac_bits": 7,
-    "a_frac_bits": 1
+    "a_frac_bits": 0
   },
   "tcn.b0.skip": {
     "w_frac_bits": 5,
-    "a_frac_bits": 2
+    "a_frac_bits": 1
   },
   "tcn.b1.conv1": {
     "w_frac_bits": 6,
-    "a_frac_bits": 1
+    "a_frac_bits": 0
   },
   "tcn.b1.conv2": {
     "w_frac_bits": 7,
-    "a_frac_bits": 2
+    "a_frac_bits": 1
   },
   "tcn.b2.conv1": {
     "w_frac_bits": 6,
@@ -31,11 +31,11 @@
   },
   "tcn.b2.conv2": {
     "w_frac_bits": 7,
-    "a_frac_bits": 2
+    "a_frac_bits": 1
   },
   "fnn.0": {
     "w_frac_bits": 3,
-    "a_frac_bits": 4
+    "a_frac_bits": 2
   },
   "fnn.1": {
     "w_frac_bits": 3,
@@ -46,18 +46,22 @@
     "a_frac_bits": 4
   },
   "pool": {
-    "a_frac_bits": 7
+    "a_frac_bits": 6
   },
   "concat": {
     "a_frac_bits": 3
   },
   "tcn.b0.out": {
-    "a_frac_bits": 2
+    "a_frac_bits": 1
   },
   "tcn.b1.out": {
-    "a_frac_bits": 3
+    "a_frac_bits": 1
   },
   "tcn.b2.out": {
-    "a_frac_bits": 4
+    "a_frac_bits": 2
+  },
+  "_constraints": {
+    "shared_backbone": 1,
+    "bits": 8
   }
 }

@@ -27,17 +27,17 @@ module tcn_backbone_shared
     parameter int T_LEN   = 64,
     parameter int N_PAR   = 16,
     // Q-format per block
-    parameter int B0_IN_FRAC=8, B0_C1_W_FRAC=8, B0_C1_OUT_FRAC=8,
-    parameter int B0_C2_W_FRAC=8, B0_C2_OUT_FRAC=8,
-    parameter int B0_SK_W_FRAC=8, B0_SK_OUT_FRAC=8,
-    parameter int B0_RES_A_SHIFT=0, B0_RES_B_SHIFT=0,
-    parameter int B1_IN_FRAC=8, B1_C1_W_FRAC=8, B1_C1_OUT_FRAC=8,
-    parameter int B1_C2_W_FRAC=8, B1_C2_OUT_FRAC=8,
+    parameter int B0_IN_FRAC=11, B0_C1_W_FRAC=10, B0_C1_OUT_FRAC=7,
+    parameter int B0_C2_W_FRAC=15, B0_C2_OUT_FRAC=6,
+    parameter int B0_SK_W_FRAC=13, B0_SK_OUT_FRAC=9,
+    parameter int B0_RES_A_SHIFT=-3, B0_RES_B_SHIFT=0,
+    parameter int B1_IN_FRAC=9, B1_C1_W_FRAC=14, B1_C1_OUT_FRAC=9,
+    parameter int B1_C2_W_FRAC=15, B1_C2_OUT_FRAC=9,
     parameter int B1_RES_A_SHIFT=0, B1_RES_B_SHIFT=0,
-    parameter int B2_IN_FRAC=8, B2_C1_W_FRAC=8, B2_C1_OUT_FRAC=8,
-    parameter int B2_C2_W_FRAC=8, B2_C2_OUT_FRAC=8,
-    parameter int B2_RES_A_SHIFT=0, B2_RES_B_SHIFT=0,
-    parameter int POOL_IN_FRAC=8, parameter int POOL_OUT_FRAC=8,
+    parameter int B2_IN_FRAC=9, B2_C1_W_FRAC=14, B2_C1_OUT_FRAC=9,
+    parameter int B2_C2_W_FRAC=15, B2_C2_OUT_FRAC=9,
+    parameter int B2_RES_A_SHIFT=-1, B2_RES_B_SHIFT=-1,
+    parameter int POOL_IN_FRAC=10, parameter int POOL_OUT_FRAC=14,
     // Per-bank BRAM addr widths
     parameter int B0_C1_W_ADDR_W=4, parameter int B0_C1_B_ADDR_W=7,
     parameter int B0_C2_W_ADDR_W=8, parameter int B0_C2_B_ADDR_W=7,
@@ -86,14 +86,12 @@ module tcn_backbone_shared
     localparam int B1_SHIFT_C1 = B1_IN_FRAC + B1_C1_W_FRAC - B1_C1_OUT_FRAC;
     localparam int B2_SHIFT_C1 = B2_IN_FRAC + B2_C1_W_FRAC - B2_C1_OUT_FRAC;
 
-    // Verify C2 shift and RES_B_SHIFT are same for both (required for sharing)
+    // Verify C2 shift is same for both (required for sharing)
     localparam int B1_SHIFT_C2 = B1_C1_OUT_FRAC + B1_C2_W_FRAC - B1_C2_OUT_FRAC;
     localparam int B2_SHIFT_C2 = B2_C1_OUT_FRAC + B2_C2_W_FRAC - B2_C2_OUT_FRAC;
     initial begin
         if (B1_SHIFT_C2 != B2_SHIFT_C2)
             $fatal(1, "tcn_backbone_shared: SHIFT_C2 must be same for B1/B2");
-        if (B1_RES_B_SHIFT != B2_RES_B_SHIFT)
-            $fatal(1, "tcn_backbone_shared: RES_B_SHIFT must be same for B1/B2");
         if (B1_C1_OUT_FRAC != B2_C1_OUT_FRAC)
             $fatal(1, "tcn_backbone_shared: C1_OUT_FRAC must be same for B1/B2");
     end
@@ -174,7 +172,8 @@ module tcn_backbone_shared
         .DILATION_A(2), .DILATION_B(4),
         .SHIFT_C1_A(B1_SHIFT_C1), .SHIFT_C1_B(B2_SHIFT_C1),
         .RES_A_SHIFT_A(B1_RES_A_SHIFT), .RES_A_SHIFT_B(B2_RES_A_SHIFT),
-        .SHIFT_C2(B1_SHIFT_C2), .RES_B_SHIFT(B1_RES_B_SHIFT),
+        .RES_B_SHIFT_A(B1_RES_B_SHIFT), .RES_B_SHIFT_B(B2_RES_B_SHIFT),
+        .SHIFT_C2(B1_SHIFT_C2),
         .C1_W_ADDR_W(SH_C1_W_AW), .C1_B_ADDR_W(SH_C1_B_AW),
         .C2_W_ADDR_W(SH_C2_W_AW), .C2_B_ADDR_W(SH_C2_B_AW)
     ) u_shared (

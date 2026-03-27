@@ -1,0 +1,8 @@
+part=xc7z020clg484-1
+project=edgeai_spi_top
+weights_dir=/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/tb/golden/stream_eval
+synth_wns=
+synth_tns=
+impl_wns=-8.623223
+impl_tns=-30629.896484
+bitstream=/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/vivado/out_spi/edgeai_spi_top.bit

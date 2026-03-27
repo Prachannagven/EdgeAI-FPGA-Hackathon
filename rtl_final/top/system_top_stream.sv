@@ -24,22 +24,22 @@ module system_top_stream
     parameter int D_OUT   = 7,
 
     // ── TCN Q-format ─────────────────────────────────────────────────
-    parameter int B0_IN_FRAC=12, B0_C1_W_FRAC=10, B0_C1_OUT_FRAC=8,
-    parameter int B0_C2_W_FRAC=15, B0_C2_OUT_FRAC=9,
-    parameter int B0_SK_W_FRAC=13, B0_SK_OUT_FRAC=10,
-    parameter int B0_RES_A_SHIFT=-1, B0_RES_B_SHIFT=0,
-    parameter int B1_IN_FRAC=10, B1_C1_W_FRAC=14, B1_C1_OUT_FRAC=9,
-    parameter int B1_C2_W_FRAC=15, B1_C2_OUT_FRAC=10,
-    parameter int B1_RES_A_SHIFT=-1, B1_RES_B_SHIFT=-1,
-    parameter int B2_IN_FRAC=11, B2_C1_W_FRAC=14, B2_C1_OUT_FRAC=9,
-    parameter int B2_C2_W_FRAC=15, B2_C2_OUT_FRAC=10,
-    parameter int B2_RES_A_SHIFT=-2, B2_RES_B_SHIFT=-1,
-    parameter int POOL_IN_FRAC=12, parameter int POOL_OUT_FRAC=15,
+    parameter int B0_IN_FRAC=11, B0_C1_W_FRAC=10, B0_C1_OUT_FRAC=7,
+    parameter int B0_C2_W_FRAC=15, B0_C2_OUT_FRAC=6,
+    parameter int B0_SK_W_FRAC=13, B0_SK_OUT_FRAC=9,
+    parameter int B0_RES_A_SHIFT=-3, B0_RES_B_SHIFT=0,
+    parameter int B1_IN_FRAC=9, B1_C1_W_FRAC=14, B1_C1_OUT_FRAC=9,
+    parameter int B1_C2_W_FRAC=15, B1_C2_OUT_FRAC=9,
+    parameter int B1_RES_A_SHIFT=0, B1_RES_B_SHIFT=0,
+    parameter int B2_IN_FRAC=9, B2_C1_W_FRAC=14, B2_C1_OUT_FRAC=9,
+    parameter int B2_C2_W_FRAC=15, B2_C2_OUT_FRAC=9,
+    parameter int B2_RES_A_SHIFT=-1, B2_RES_B_SHIFT=-1,
+    parameter int POOL_IN_FRAC=10, parameter int POOL_OUT_FRAC=14,
 
     // ── Concat/FNN Q-format ──────────────────────────────────────────
     parameter int AUG_FRAC      = 11,
     parameter int CONCAT_FRAC   = 11,
-    parameter int FNN_L0_W_FRAC = 11, parameter int FNN_L0_OUT_FRAC = 12,
+    parameter int FNN_L0_W_FRAC = 11, parameter int FNN_L0_OUT_FRAC = 10,
     parameter int FNN_L1_W_FRAC = 11, parameter int FNN_L1_OUT_FRAC = 9,
     parameter int FNN_L2_W_FRAC = 15, parameter int FNN_L2_OUT_FRAC = 12,
 
@@ -545,7 +545,7 @@ module system_top_stream
 
     aug_feature_compute #(
         .T_LEN(T_LEN), .AUG_DIM(AUG_DIM),
-        .IN_FRAC(B0_IN_FRAC), .AUG_FRAC(AUG_FRAC)
+        .IN_FRAC(B0_IN_FRAC + 1), .AUG_FRAC(AUG_FRAC)
     ) u_feat (
         .clk(clk), .rst_n(rst_n),
         .push_valid(push_valid), .push_data(push_data),

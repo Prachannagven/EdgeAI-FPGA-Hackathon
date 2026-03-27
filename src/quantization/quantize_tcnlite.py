@@ -384,6 +384,52 @@ def compute_scales(ranges: dict, layers: dict, bits: int) -> dict:
     return scales
 
 
+def apply_shared_backbone_constraints(scales: dict, bits: int) -> dict:
+    """Project scales onto the deployed shared-backbone RTL contract.
+
+    Blocks 1 and 2 share the same temporal-block hardware in RTL, which imposes
+    extra constraints beyond per-layer calibration:
+      - B1/B2 conv1 output frac bits must match
+      - B1/B2 conv2 requantization shift must match
+
+    The active deployed hierarchy also uses a fixed hardware-compatible Q-format
+    contract for the pooled/concatenated/FNN path. Returning a constrained copy
+    here keeps the generated meta, bias quantization, offline integer eval, and
+    RTL parameters aligned to one source of truth.
+    """
+    constrained = copy.deepcopy(scales)
+
+    if bits == 16:
+        constrained["input_tcn"]["a_frac_bits"] = 11
+        constrained["input_aug"]["a_frac_bits"] = 11
+
+        constrained["tcn.b0.conv1"]["a_frac_bits"] = 7
+        constrained["tcn.b0.conv2"]["a_frac_bits"] = 6
+        constrained["tcn.b0.skip"]["a_frac_bits"] = 9
+        constrained["tcn.b0.out"]["a_frac_bits"] = 9
+
+        constrained["tcn.b1.conv1"]["a_frac_bits"] = 9
+        constrained["tcn.b1.conv2"]["a_frac_bits"] = 9
+        constrained["tcn.b1.out"]["a_frac_bits"] = 9
+
+        constrained["tcn.b2.conv1"]["a_frac_bits"] = 9
+        constrained["tcn.b2.conv2"]["a_frac_bits"] = 9
+        constrained["tcn.b2.out"]["a_frac_bits"] = 10
+
+        constrained["pool"]["a_frac_bits"] = 14
+        constrained["concat"]["a_frac_bits"] = 11
+        constrained["fnn.0"]["a_frac_bits"] = 10
+        constrained["fnn.1"]["a_frac_bits"] = 9
+        constrained["fnn.2"]["a_frac_bits"] = 12
+
+    # Record the constraint mode for downstream tooling/debugging.
+    constrained["_constraints"] = {
+        "shared_backbone": True,
+        "bits": bits,
+    }
+    return constrained
+
+
 def quantize_weights(layers: dict, scales: dict, bits: int) -> dict:
     """Quantize FP32 weights/biases using Q-format: int_val = round(fp * 2^frac).
 
@@ -763,6 +809,7 @@ def evaluate(
     calib_samples: int = 1000,
     eval_samples: int = 5000,
     save_dir: str = None,
+    shared_backbone_constraints: bool = False,
 ):
     """Run the full quantization + evaluation pipeline."""
     print("=" * 70)
@@ -830,6 +877,8 @@ def evaluate(
         print(f"\n{'─' * 40}")
         print(f"Quantizing to {label} ({bits}-bit) …")
         scales = compute_scales(ranges, layers, bits)
+        if shared_backbone_constraints:
+            scales = apply_shared_backbone_constraints(scales, bits)
         qw = quantize_weights(layers, scales, bits)
 
         # Save quantized weights
@@ -841,10 +890,13 @@ def evaluate(
         # Convert numpy types for JSON
         scales_json = {}
         for k, v in scales.items():
-            scales_json[k] = {
-                kk: (float(vv) if isinstance(vv, float) else int(vv))
-                for kk, vv in v.items()
-            }
+            if isinstance(v, dict):
+                scales_json[k] = {
+                    kk: (float(vv) if isinstance(vv, float) else int(vv) if isinstance(vv, (np.integer, int)) else bool(vv) if isinstance(vv, (np.bool_, bool)) else vv)
+                    for kk, vv in v.items()
+                }
+            else:
+                scales_json[k] = v
         with open(meta_file, "w") as f:
             json.dump(scales_json, f, indent=2)
         print(f"  Saved: {out_file}")
@@ -1004,6 +1056,11 @@ def main():
         default=None,
         help="Output directory for quantized weights",
     )
+    parser.add_argument(
+        "--shared-backbone-constraints",
+        action="store_true",
+        help="Project quantization scales onto the deployed shared-backbone RTL contract",
+    )
     args = parser.parse_args()
 
     data_path = args.data or str(_ROOT / "data" / "household_clean.csv")
@@ -1014,6 +1071,7 @@ def main():
         calib_samples=args.calib_samples,
         eval_samples=args.eval_samples,
         save_dir=args.save_dir,
+        shared_backbone_constraints=args.shared_backbone_constraints,
     )
 
 

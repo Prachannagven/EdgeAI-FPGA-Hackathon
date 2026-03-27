@@ -1,5 +1,7 @@
 module tb_system_top_stream;
 
+    localparam string TB_STREAM_GOLDEN_DIR = "weights/quantized_weights/golden/stream_eval/";
+
     localparam int N_SAMPLES       = 180;
     localparam int N_EXPECTED      = 3;
     localparam int BURST0_COUNT    = 100;
@@ -28,7 +30,7 @@ module tb_system_top_stream;
     system_top_stream_pl #(
         .USE_INTERNAL_WEIGHT_MEM(1'b1),
         .USE_BANKED_TCN_WEIGHT_MEM(1'b0),
-        .WEIGHT_HEX_DIR("tb/golden/stream_eval/")
+        .WEIGHT_HEX_DIR(TB_STREAM_GOLDEN_DIR)
     ) dut (
         .clk(clk),
         .rst_n(rst_n),
@@ -113,9 +115,9 @@ module tb_system_top_stream;
         mismatches = 0;
         total_preds = 0;
 
-        $readmemh("tb/golden/stream_eval/stream_words.hex", stream_words);
-        $readmemh("tb/golden/stream_eval/expected_pred_stream.hex", expected_pred);
-        $readmemh("tb/golden/stream_eval/expected_pred_timestamp.hex", expected_ts);
+        $readmemh({TB_STREAM_GOLDEN_DIR, "stream_words.hex"}, stream_words);
+        $readmemh({TB_STREAM_GOLDEN_DIR, "expected_pred_stream.hex"}, expected_pred);
+        $readmemh({TB_STREAM_GOLDEN_DIR, "expected_pred_timestamp.hex"}, expected_ts);
 
         log_fd = $fopen("tb/misc/reports/stream_predictions.log", "w");
 

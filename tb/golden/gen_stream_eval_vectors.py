@@ -6,11 +6,14 @@ import json
 import math
 from datetime import datetime, timedelta
 from pathlib import Path
+import sys
 
 import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tb" / "golden"))
+from artifact_paths import INT16_META_JSON, INT16_WEIGHTS_NPZ, STREAM_EVAL_DIR
 
 
 LUT_MONTH_SIN = [1024, 1774, 2048, 1774, 1024, 0, -1024, -1774, -2048, -1774, -1024, 0]
@@ -246,6 +249,16 @@ def dump_hex(path: Path, values: np.ndarray, bits: int) -> None:
 
 
 def write_weight_hex(out_dir: Path, qweights: dict) -> None:
+    # Conv weight keys that need K-dimension flip: RTL convention is
+    # w[oc,ic,k] * x[t - k*D] (k=0 = newest sample), whereas PyTorch
+    # stores w[oc,ic,k] paired with the oldest sample at k=0.
+    # Flipping the K-axis of conv weights makes the RTL compute the
+    # same function as the trained PyTorch model.
+    conv_keys = {
+        "tcn.b0.conv1.weight", "tcn.b0.conv2.weight",
+        "tcn.b1.conv1.weight", "tcn.b1.conv2.weight",
+        "tcn.b2.conv1.weight", "tcn.b2.conv2.weight",
+    }
     mapping = {
         "tcn.b0.conv1.weight": ("b0_c1_w.hex", 16),
         "tcn.b0.conv1.bias": ("b0_c1_b.hex", 32),
@@ -269,7 +282,10 @@ def write_weight_hex(out_dir: Path, qweights: dict) -> None:
         "fnn.2.bias": ("fnn_l2_b.hex", 32),
     }
     for key, (name, bits) in mapping.items():
-        dump_hex(out_dir / name, qweights[key], bits)
+        data = qweights[key]
+        if key in conv_keys:
+            data = np.ascontiguousarray(data[:, :, ::-1])
+        dump_hex(out_dir / name, data, bits)
 
 
 def build_stream_inputs(n_samples: int, seed: int) -> tuple[np.ndarray, np.ndarray, list[tuple[int, int, int, int, int, int]]]:
@@ -306,9 +322,9 @@ def build_stream_inputs(n_samples: int, seed: int) -> tuple[np.ndarray, np.ndarr
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--weights-npz", default=str(ROOT / "weights" / "quantized_weights" / "tcnlite_int16.npz"))
-    parser.add_argument("--meta", default=str(ROOT / "weights" / "quantized_weights" / "tcnlite_int16_meta.json"))
-    parser.add_argument("--out-dir", default=str(ROOT / "tb" / "golden" / "stream_eval"))
+    parser.add_argument("--weights-npz", default=str(INT16_WEIGHTS_NPZ))
+    parser.add_argument("--meta", default=str(INT16_META_JSON))
+    parser.add_argument("--out-dir", default=str(STREAM_EVAL_DIR))
     parser.add_argument("--n-samples", type=int, default=180)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--checkpoints", default="99,139,179")

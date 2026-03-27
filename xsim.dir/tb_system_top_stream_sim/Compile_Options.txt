@@ -1,1 +1,0 @@
-"tb_system_top_stream" -s "tb_system_top_stream_sim" 

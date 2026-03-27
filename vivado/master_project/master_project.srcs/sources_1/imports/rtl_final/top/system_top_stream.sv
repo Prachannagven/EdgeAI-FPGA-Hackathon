@@ -39,7 +39,7 @@ module system_top_stream
     // ── Concat/FNN Q-format ──────────────────────────────────────────
     parameter int AUG_FRAC      = 11,
     parameter int CONCAT_FRAC   = 11,
-    parameter int FNN_L0_W_FRAC = 11, parameter int FNN_L0_OUT_FRAC = 12,
+    parameter int FNN_L0_W_FRAC = 11, parameter int FNN_L0_OUT_FRAC = 11,
     parameter int FNN_L1_W_FRAC = 11, parameter int FNN_L1_OUT_FRAC = 9,
     parameter int FNN_L2_W_FRAC = 15, parameter int FNN_L2_OUT_FRAC = 12,
 

@@ -28,15 +28,16 @@ module temporal_block_rt
     parameter int N_PAR        = 16,
     // Config A (Block 1)
     parameter int DILATION_A    = 2,
-    parameter int SHIFT_C1_A    = 15,
-    parameter int RES_A_SHIFT_A = -1,
+    parameter int SHIFT_C1_A    = 14,
+    parameter int RES_A_SHIFT_A = 0,
+    parameter int RES_B_SHIFT_A = 0,
     // Config B (Block 2)
     parameter int DILATION_B    = 4,
-    parameter int SHIFT_C1_B    = 16,
-    parameter int RES_A_SHIFT_B = -2,
+    parameter int SHIFT_C1_B    = 14,
+    parameter int RES_A_SHIFT_B = -1,
+    parameter int RES_B_SHIFT_B = -1,
     // Fixed Q-format (same for A and B)
-    parameter int SHIFT_C2      = 14,
-    parameter int RES_B_SHIFT   = -1,
+    parameter int SHIFT_C2      = 15,
     // Per-bank BRAM addr widths (max of A,B)
     parameter int C1_W_ADDR_W   = 14,
     parameter int C1_B_ADDR_W   = 7,
@@ -499,25 +500,29 @@ module temporal_block_rt
                             // Skip path (identity)
                             b64 = 48'(signed'(x_saved[oc]));
 
-                            // Config A residual: fixed shifts (RES_A_SHIFT_A, RES_B_SHIFT)
+                            // Config A residual: fixed shifts (RES_A_SHIFT_A, RES_B_SHIFT_A)
                             if (RES_A_SHIFT_A > 0)
                                 ra_a = (a64 >>> RES_A_SHIFT_A);
                             else
                                 ra_a = (a64 <<< (-RES_A_SHIFT_A));
-                            if (RES_B_SHIFT > 0)
-                                ra_a = ra_a + (b64 >>> RES_B_SHIFT);
+                            if (RES_B_SHIFT_A > 0)
+                                ra_a = ra_a + (b64 >>> RES_B_SHIFT_A);
+                            else if (RES_B_SHIFT_A < 0)
+                                ra_a = ra_a + (b64 <<< (-RES_B_SHIFT_A));
                             else
-                                ra_a = ra_a + (b64 <<< (-RES_B_SHIFT));
+                                ra_a = ra_a + b64;
 
-                            // Config B residual: fixed shifts (RES_A_SHIFT_B, RES_B_SHIFT)
+                            // Config B residual: fixed shifts (RES_A_SHIFT_B, RES_B_SHIFT_B)
                             if (RES_A_SHIFT_B > 0)
                                 ra_b = (a64 >>> RES_A_SHIFT_B);
                             else
                                 ra_b = (a64 <<< (-RES_A_SHIFT_B));
-                            if (RES_B_SHIFT > 0)
-                                ra_b = ra_b + (b64 >>> RES_B_SHIFT);
+                            if (RES_B_SHIFT_B > 0)
+                                ra_b = ra_b + (b64 >>> RES_B_SHIFT_B);
+                            else if (RES_B_SHIFT_B < 0)
+                                ra_b = ra_b + (b64 <<< (-RES_B_SHIFT_B));
                             else
-                                ra_b = ra_b + (b64 <<< (-RES_B_SHIFT));
+                                ra_b = ra_b + b64;
 
                             ra_sum = sel_r ? ra_b : ra_a;
                             y_data[oc] <= (ra_sum >= 0) ? sat16(ra_sum) : '0;

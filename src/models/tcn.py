@@ -1,4 +1,5 @@
 import json
+import math
 import pickle
 from datetime import datetime as dt
 from pathlib import Path
@@ -11,7 +12,10 @@ import torch.nn.functional as F
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 TCN_SEQ_LEN = 64  # timesteps fed to the TCN (single power channel)
-WINDOW_SIZE = 256  # look-back window for window-level statistics
+WINDOW_SIZE = 256  # legacy raw-kW look-back window for training statistics
+ROLLING_WIN = 1440  # deployed rolling window used for per-sample z-score
+FEATURE_MODE_RTL = "rtl"
+FEATURE_MODE_LEGACY = "legacy"
 
 # Per-timestep feature columns pre-computed in preprocess_df()
 _POINT_FEATS = [
@@ -36,6 +40,143 @@ _POINT_FEATS = [
 AUG_DIM = len(_POINT_FEATS) + 8  # = 24
 
 _HORIZON_LABELS = ["t+1", "t+10", "t+30", "t+60", "t+360", "t+720", "t+1440"]
+
+_Q11_SCALE = 2048.0
+
+
+def _clip_i16(arr: np.ndarray) -> np.ndarray:
+    return np.clip(np.round(arr), -32768, 32767).astype(np.int16)
+
+
+def _clamp16(v: np.ndarray | int) -> np.ndarray | int:
+    return np.clip(v, -32768, 32767)
+
+
+def _rolling_zscore_q11(power: np.ndarray, window: int = ROLLING_WIN) -> np.ndarray:
+    power64 = power.astype(np.float64, copy=False)
+    prefix = np.concatenate(([0.0], np.cumsum(power64)))
+    prefix_sq = np.concatenate(([0.0], np.cumsum(power64 * power64)))
+    out = np.zeros(len(power64), dtype=np.int64)
+
+    idx = np.arange(window, len(power64))
+    hist_sum = prefix[idx] - prefix[idx - window]
+    hist_sum_sq = prefix_sq[idx] - prefix_sq[idx - window]
+    mean = hist_sum / window
+    ex2 = hist_sum_sq / window
+    var = np.maximum(ex2 - mean * mean, 0.0)
+    std = np.sqrt(var) + 1e-6
+    z = ((power64[idx] - mean) / std).astype(np.float32)
+    out[idx] = _clip_i16(z * _Q11_SCALE).astype(np.int64)
+    return out
+
+
+def _q11_feature_values(df: pd.DataFrame) -> np.ndarray:
+    ts = df["Timestamp"]
+    month = ts.dt.month.to_numpy(dtype=np.int32)
+    week = ts.dt.isocalendar().week.to_numpy(dtype=np.int32)
+    dow = ts.dt.dayofweek.to_numpy(dtype=np.int32)
+    hour = ts.dt.hour.to_numpy(dtype=np.int32)
+    minute = ts.dt.minute.to_numpy(dtype=np.int32)
+    day = ts.dt.day.to_numpy(dtype=np.int32)
+
+    feats = np.stack(
+        [
+            np.round(np.sin(2 * np.pi * month / 12) * _Q11_SCALE),
+            np.round(np.cos(2 * np.pi * month / 12) * _Q11_SCALE),
+            np.round(np.sin(2 * np.pi * week / 52) * _Q11_SCALE),
+            np.round(np.cos(2 * np.pi * week / 52) * _Q11_SCALE),
+            np.round(np.sin(2 * np.pi * dow / 7) * _Q11_SCALE),
+            np.round(np.cos(2 * np.pi * dow / 7) * _Q11_SCALE),
+            np.round(np.sin(2 * np.pi * hour / 24) * _Q11_SCALE),
+            np.round(np.cos(2 * np.pi * hour / 24) * _Q11_SCALE),
+            np.round(np.sin(2 * np.pi * minute / 60) * _Q11_SCALE),
+            np.round(np.cos(2 * np.pi * minute / 60) * _Q11_SCALE),
+            np.round(np.sin(2 * np.pi * day / 31) * _Q11_SCALE),
+            np.round(np.cos(2 * np.pi * day / 31) * _Q11_SCALE),
+            ((dow >= 5).astype(np.int32) << 11),
+            (((hour >= 22) | (hour < 6)).astype(np.int32) << 11),
+        ],
+        axis=1,
+    )
+    return _clamp16(feats).astype(np.int64)
+
+
+def _compute_rtl_aug_features(windows_q11: np.ndarray, df: pd.DataFrame, indices: np.ndarray) -> np.ndarray:
+    aug = np.zeros((len(indices), AUG_DIM), dtype=np.int64)
+    aug[:, :14] = _q11_feature_values(df)[indices - 1]
+
+    p_last = windows_q11[:, -1].astype(np.int64)
+    p_prev = windows_q11[:, -2].astype(np.int64)
+    p_prev2 = windows_q11[:, -3].astype(np.int64)
+    p_prev3 = windows_q11[:, -4].astype(np.int64)
+    delta_last = p_last - p_prev
+    delta_pp = p_prev2 - p_prev3
+    aug[:, 14] = _clamp16((delta_last + 1) >> 1)
+    aug[:, 15] = _clamp16((delta_last - delta_pp + 1) >> 1)
+
+    acc_sum = windows_q11.astype(np.int64).sum(axis=1)
+    acc_sum_sq = (windows_q11.astype(np.int64) * windows_q11.astype(np.int64)).sum(axis=1)
+    mean_q12 = (acc_sum + 32) >> 6
+    ex2_q24 = acc_sum_sq >> 6
+    var_q24 = ex2_q24 - mean_q12 * mean_q12
+    var_q24 = np.clip(var_q24, 0, 0xFFFF_FFFF).astype(np.int64)
+
+    aug[:, 16] = _clamp16((mean_q12 + 1) >> 1)
+    aug[:, 17] = _clamp16(var_q24 >> 13)
+    aug[:, 18] = _clamp16(np.array([math.isqrt(int(v)) >> 1 for v in var_q24], dtype=np.int64))
+    aug[:, 19] = _clamp16((windows_q11.min(axis=1).astype(np.int64) + 1) >> 1)
+    aug[:, 20] = _clamp16((windows_q11.max(axis=1).astype(np.int64) + 1) >> 1)
+
+    lag2 = windows_q11[:, -2].astype(np.int64)
+    lag6 = windows_q11[:, -6].astype(np.int64)
+    lag11 = windows_q11[:, -11].astype(np.int64)
+    pos = p_last > 0
+    neg = p_last < 0
+    aug[pos, 21] = _clamp16((lag2[pos] + 1) >> 1)
+    aug[pos, 22] = _clamp16((lag6[pos] + 1) >> 1)
+    aug[pos, 23] = _clamp16((lag11[pos] + 1) >> 1)
+    aug[neg, 21] = _clamp16(((-lag2[neg]) + 1) >> 1)
+    aug[neg, 22] = _clamp16(((-lag6[neg]) + 1) >> 1)
+    aug[neg, 23] = _clamp16(((-lag11[neg]) + 1) >> 1)
+    return aug.astype(np.float32) / np.float32(_Q11_SCALE)
+
+
+def _build_legacy_samples(df: pd.DataFrame, indices: np.ndarray, window_size: int) -> tuple[np.ndarray, np.ndarray]:
+    power = df["Global_active_power"].to_numpy(dtype=np.float32)
+    precomp = df[_POINT_FEATS].to_numpy(dtype=np.float32)
+    col_idx = np.arange(window_size)[None, :]
+    win_offsets = indices[:, None] - window_size + col_idx
+    windows = power[win_offsets]
+
+    tcn_raw = windows[:, -TCN_SEQ_LEN:]
+    win_mu = windows.mean(axis=1, keepdims=True)
+    win_sig = windows.std(axis=1, keepdims=True) + 1e-6
+    x_tcn = ((tcn_raw - win_mu) / win_sig).astype(np.float32)
+
+    w_mean = windows.mean(axis=1)
+    w_var = windows.var(axis=1)
+    w_std = windows.std(axis=1)
+    w_min = windows.min(axis=1)
+    w_max = windows.max(axis=1)
+    p_last = windows[:, -1]
+    denom = np.abs(p_last) + 1e-6
+    acl1 = p_last * windows[:, -2] / denom
+    acl5 = p_last * windows[:, -6] / denom
+    acl10 = p_last * windows[:, -11] / denom
+    win_feats = np.stack([w_mean, w_var, w_std, w_min, w_max, acl1, acl5, acl10], axis=1).astype(np.float32)
+    x_aug = np.concatenate([precomp[indices - 1], win_feats], axis=1)
+    return x_tcn, x_aug
+
+
+def _build_rtl_samples(df: pd.DataFrame, indices: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    power = df["Global_active_power"].to_numpy(dtype=np.float32)
+    z_q11 = _rolling_zscore_q11(power)
+    col_idx = np.arange(TCN_SEQ_LEN)[None, :]
+    win_offsets = indices[:, None] - TCN_SEQ_LEN + col_idx
+    windows_q11 = z_q11[win_offsets]
+    x_tcn = windows_q11.astype(np.float32) / np.float32(_Q11_SCALE)
+    x_aug = _compute_rtl_aug_features(windows_q11, df, indices)
+    return x_tcn, x_aug
 
 
 # ── Feature Engineering ───────────────────────────────────────────────────────
@@ -177,15 +318,22 @@ class GPUDataStore:
         df: pd.DataFrame,
         num_samples: int = 100_000,
         window_size: int = WINDOW_SIZE,
+        feature_mode: str = FEATURE_MODE_RTL,
         train: bool = True,
         val_split: float = 0.2,
         random_seed: int = 42,
     ):
         power = df["Global_active_power"].to_numpy(dtype=np.float32)
-        precomp = df[_POINT_FEATS].to_numpy(dtype=np.float32)  # (N, 16)
 
         n = len(power)
-        valid = np.arange(window_size, n - 1440)
+        if feature_mode == FEATURE_MODE_RTL:
+            start_idx = max(ROLLING_WIN, TCN_SEQ_LEN)
+        elif feature_mode == FEATURE_MODE_LEGACY:
+            start_idx = window_size
+        else:
+            raise ValueError(f"Unsupported feature_mode: {feature_mode}")
+
+        valid = np.arange(start_idx, n - 1440)
         rng = np.random.default_rng(random_seed)
         sel = rng.choice(valid, size=min(num_samples, len(valid)), replace=False)
 
@@ -195,38 +343,10 @@ class GPUDataStore:
 
         print(f"  Precomputing {'train' if train else 'val'} features ({M} samples) …")
 
-        # ── Vectorised window extraction ──────────────────────────────
-        col_idx = np.arange(window_size)[None, :]  # (1, W)
-        win_offsets = indices[:, None] - window_size + col_idx  # (M, W)
-        windows = power[win_offsets]  # (M, W)
-
-        # ── TCN input: z-score normalised last TCN_SEQ_LEN ───────────
-        tcn_raw = windows[:, -TCN_SEQ_LEN:]  # (M, 64)
-        win_mu = windows.mean(axis=1, keepdims=True)  # (M, 1)
-        win_sig = windows.std(axis=1, keepdims=True) + 1e-6  # (M, 1)
-        x_tcn_np = ((tcn_raw - win_mu) / win_sig).astype(np.float32)
-
-        # ── Window statistics (vectorised) ────────────────────────────
-        w_mean = windows.mean(axis=1)
-        w_var = windows.var(axis=1)
-        w_std = windows.std(axis=1)
-        w_min = windows.min(axis=1)
-        w_max = windows.max(axis=1)
-
-        p_last = windows[:, -1]
-        denom = np.abs(p_last) + 1e-6
-        acl1 = p_last * windows[:, -2] / denom
-        acl5 = p_last * windows[:, -6] / denom
-        acl10 = p_last * windows[:, -11] / denom
-
-        win_feats = np.stack(
-            [w_mean, w_var, w_std, w_min, w_max, acl1, acl5, acl10], axis=1
-        ).astype(
-            np.float32
-        )  # (M, 8)
-
-        point = precomp[indices - 1]  # (M, 16)
-        x_aug_np = np.concatenate([point, win_feats], axis=1)  # (M, 24)
+        if feature_mode == FEATURE_MODE_RTL:
+            x_tcn_np, x_aug_np = _build_rtl_samples(df, indices)
+        else:
+            x_tcn_np, x_aug_np = _build_legacy_samples(df, indices, window_size)
 
         # ── Targets: multi-horizon average power (vectorised) ─────────
         fut_offsets = indices[:, None] + np.arange(1440)[None, :]  # (M, 1440)
@@ -255,7 +375,7 @@ class GPUDataStore:
         self.y = torch.from_numpy(np.ascontiguousarray(y_np))  # (M, 7)
         self.is_train = train
 
-        del windows, futures
+        del futures
 
     def to(self, device: torch.device) -> "GPUDataStore":
         """Move all tensors to *device* (typically CUDA) in one shot."""
@@ -301,11 +421,16 @@ def create_gpu_data(
     device: torch.device,
     batch_size: int = 64,
     num_samples: int = 100_000,
+    feature_mode: str = FEATURE_MODE_RTL,
 ):
     """Build train/val GPUDataStores and move them to *device*."""
     df = preprocess_df(pd.read_csv(file_path))
-    train_data = GPUDataStore(df, num_samples=num_samples, train=True).to(device)
-    val_data = GPUDataStore(df, num_samples=num_samples, train=False).to(device)
+    train_data = GPUDataStore(
+        df, num_samples=num_samples, feature_mode=feature_mode, train=True
+    ).to(device)
+    val_data = GPUDataStore(
+        df, num_samples=num_samples, feature_mode=feature_mode, train=False
+    ).to(device)
     # store batch_size so .num_batches can use it
     train_data._batch_size = batch_size
     val_data._batch_size = batch_size
@@ -412,6 +537,7 @@ def train(
     batch_size: int = 128,
     num_samples: int = 200_000,
     lr: float = 1e-3,
+    feature_mode: str = FEATURE_MODE_RTL,
 ):
     run_id = dt.now().strftime("%Y%m%d_%H%M%S")
     if save_dir is None:
@@ -424,7 +550,11 @@ def train(
     print(f"Device: {device}")
 
     train_data, val_data = create_gpu_data(
-        file_path, device, batch_size=batch_size, num_samples=num_samples
+        file_path,
+        device,
+        batch_size=batch_size,
+        num_samples=num_samples,
+        feature_mode=feature_mode,
     )
     n_train_batches = (len(train_data) + batch_size - 1) // batch_size
     n_val_batches = (len(val_data) + batch_size - 1) // batch_size

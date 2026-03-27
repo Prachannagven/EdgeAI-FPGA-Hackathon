@@ -89,7 +89,18 @@ module system_top_stream_pl #(
         .USE_INTERNAL_WEIGHT_MEM(USE_INTERNAL_WEIGHT_MEM),
         .USE_BANKED_TCN_WEIGHT_MEM(USE_BANKED_TCN_WEIGHT_MEM),
         .WEIGHT_HEX_DIR(WEIGHT_HEX_DIR),
-        .TCN_BANK_HEX_DIR(TCN_BANK_HEX_DIR)
+        .TCN_BANK_HEX_DIR(TCN_BANK_HEX_DIR),
+        // Pass BRAM addr widths for N_PAR=8
+        .B0_C1_W_ADDR_W(5), .B0_C1_B_ADDR_W(7),
+        .B0_C2_W_ADDR_W(11), .B0_C2_B_ADDR_W(7),
+        .B0_SK_W_ADDR_W(3), .B0_SK_B_ADDR_W(7),
+        .B1_C1_W_ADDR_W(11), .B1_C1_B_ADDR_W(7),
+        .B1_C2_W_ADDR_W(11), .B1_C2_B_ADDR_W(7),
+        .B2_C1_W_ADDR_W(11), .B2_C1_B_ADDR_W(7),
+        .B2_C2_W_ADDR_W(11), .B2_C2_B_ADDR_W(7),
+        .FL0_W_ADDR_W(14), .FL0_B_ADDR_W(7),
+        .FL1_W_ADDR_W(14), .FL1_B_ADDR_W(7),
+        .FL2_W_ADDR_W(10), .FL2_B_ADDR_W(3)
     ) u_system_top_stream (
         .clk(clk), .rst_n(rst_n),
         .in_valid(in_valid), .in_data(in_data),

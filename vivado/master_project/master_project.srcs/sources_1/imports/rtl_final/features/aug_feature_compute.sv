@@ -272,8 +272,8 @@ module aug_feature_compute #(
                                     ? 16'(1 <<< AUG_FRAC) : 16'd0;
 
                     // ── Delta features (Q12 → Q11) ───────────────────
-                    aug_data[14] <= clamp16((delta_last + 32'd1) >>> Q_SHIFT);
-                    aug_data[15] <= clamp16(((delta_last - delta_pp) + 32'd1) >>> Q_SHIFT);
+                    aug_data[14] <= clamp16((delta_last + 32'sd1) >>> Q_SHIFT);
+                    aug_data[15] <= clamp16(((delta_last - delta_pp) + 32'sd1) >>> Q_SHIFT);
 
                     // ── Lag features: sign(p_last) * buf[-k] → Q11 ──
                     begin
@@ -363,7 +363,7 @@ module aug_feature_compute #(
                     automatic logic [31:0] cand;
                     new_rem = (sqrt_rem << 2)
                             | ((var_u32 >> {iter, 1'b0}) & 32'd3);
-                    cand    = {16'd0, sqrt_root, 1'b0} | 32'd1;
+                    cand    = {14'd0, sqrt_root, 2'b01};
                     if (new_rem >= cand) begin
                         sqrt_rem  <= new_rem - cand;
                         sqrt_root <= {sqrt_root[14:0], 1'b1};
