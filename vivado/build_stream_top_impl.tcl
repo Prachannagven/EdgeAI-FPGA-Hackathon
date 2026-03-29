@@ -19,7 +19,7 @@ set project_name "edgeai_stream_top"
 # Banked TCN BRAM mode currently has a dedicated behavioral proof script and
 # is not the safe default for implementation builds. Keep the default path on
 # the flat internal memories unless explicitly requested.
-set weights_dir  [file normalize [file join $repo_dir tb golden stream_eval]]
+set weights_dir  [file normalize [file join $repo_dir weights quantized_weights golden stream_eval]]
 set out_dir      [file normalize [file join $repo_dir vivado out_stream]]
 set jobs         6
 set use_banked_tcn_weight_mem 0

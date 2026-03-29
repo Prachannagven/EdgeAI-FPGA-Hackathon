@@ -23,7 +23,7 @@ RTL_DIR = ROOT / "rtl_final"
 RESULTS_XML = ROOT / "sim_build" / "results.xml"
 
 sys.path.insert(0, str(ROOT))
-from tb.golden.artifact_paths import SPI_EVAL_DIR
+from tb.golden.artifact_paths import SPI_EVAL_DIR, STREAM_EVAL_DIR
 
 
 def gather_sv_files() -> list[str]:
@@ -77,13 +77,18 @@ def main() -> int:
     parser.add_argument(
         "--windows",
         type=int,
-        default=70,
-        help="Total streamed samples after warmup start (default: 70 -> 6 inferences)",
+        default=200,
+        help="Total streamed samples after warmup start (default: 200 -> 136 inferences)",
     )
     parser.add_argument(
         "--waves",
         action="store_true",
         help="Record Verilator waveforms for the test run",
+    )
+    parser.add_argument(
+        "--banked",
+        action="store_true",
+        help="Use banked TCN weight memories and bank-split hex files",
     )
     args = parser.parse_args()
 
@@ -99,6 +104,7 @@ def main() -> int:
 
     # The WEIGHT_HEX_DIR needs a trailing slash for {dir, filename} concatenation
     hex_dir = str(SPI_EVAL_DIR) + "/"
+    tcn_bank_hex_dir = (str(STREAM_EVAL_DIR) + "/") if args.banked else ""
 
     runner.build(
         verilog_sources=sv_files,
@@ -116,13 +122,13 @@ def main() -> int:
             *(["--trace-structs"] if args.waves else []),
             # String parameters need special quoting for Verilator -G
             f'-GWEIGHT_HEX_DIR="{hex_dir}"',
-            '-GTCN_BANK_HEX_DIR=""',
+            f'-GTCN_BANK_HEX_DIR="{tcn_bank_hex_dir}"',
         ],
         parameters={
             "D_OUT": 7,
             "N_PAR": 8,
             "USE_INTERNAL_WEIGHT_MEM": 1,
-            "USE_BANKED_TCN_WEIGHT_MEM": 0,
+            "USE_BANKED_TCN_WEIGHT_MEM": 1 if args.banked else 0,
         },
     )
 

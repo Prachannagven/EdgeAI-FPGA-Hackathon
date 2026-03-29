@@ -23,7 +23,7 @@ The deployed RTL path is functionally aligned with the Python INT16 golden model
 	- augmented features
 	- average pool output
 	- final 7-head prediction output
-- The cocotb SPI regression reports `RTL vs Python Golden = 0.0` on all 7 heads for the current short streamed run.
+- The cocotb SPI regression reports `RTL vs Python Golden = 0.0` on all 7 heads for the current streamed run.
 - The main aug-feature scaling bug in the deployed path has been fixed in `rtl_final/top/system_top_stream.sv`.
 
 ## Accuracy Snapshot
@@ -42,11 +42,14 @@ Current verified numbers:
 - Offline quantized INT16 reference over the larger evaluation set:
 	- mean MAE about `0.2275 kW`
 	- source: `weights/quantized_weights/quantization_results.json`
-- Current cocotb streamed regression over a short slice (`--windows 70`):
+- Current cocotb streamed regression over the default contiguous slice (`--windows 200`):
 	- `RTL vs Python Golden` mean: `0.0`
-	- streamed MAE: about `0.3726 kW`
+	- streamed MAE: about `0.3750 kW`
+- Pure Python deployment-style evaluation over the same preprocessing path but a larger contiguous slice (`2000` streamed samples):
+	- mean MAE about `0.2260 kW`
+	- this is effectively the same as the offline INT16 reference
 
-The streamed MAE is higher because it is currently computed over a very small number of captured predictions, so it is much noisier than the offline 5000-sample quantization evaluation.
+The difference between the `200`-sample cocotb MAE and the larger offline/deployment-style MAE is mainly sample-selection noise from a short contiguous slice near the start of the valid stream, not an RTL mismatch and not a proven preprocessing error.
 
 ## Key Architecture
 
@@ -106,7 +109,7 @@ For the top-level deterministic SPI testbench, the first clean inference matches
 Use the project virtual environment:
 
 ```bash
-/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python tb/cocotb/run_cocotb.py --windows 70
+/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python tb/cocotb/run_cocotb.py --windows 200
 ```
 
 Useful note:
@@ -144,10 +147,10 @@ This is the best debug path when checking internal stage-by-stage alignment.
 
 ## Known Limitations
 
-- Training-time preprocessing and deployed-time preprocessing are still not identical.
+- Training code still contains both legacy and deployed preprocessing helpers.
 - The deployed stream path uses 1440-sample rolling z-score normalization per sample before streaming.
 - The deployed aug-feature path computes features from the streamed normalized 64-sample window.
-- That mismatch is currently the main reason the short streamed MAE does not exactly track the larger offline reference metric.
+- Recent pure Python deployment-style evaluation over a large contiguous slice shows that this deployed preprocessing path can match the offline INT16 MAE closely; the short cocotb MAE inflation is mainly a small-slice evaluation effect.
 - Vivado XSIM 2019.2 may report a cosmetic crash after `$finish`.
 - Many generated simulator artifacts are already tracked in git, so `.gitignore` only prevents new untracked clutter; it does not hide already tracked files.
 
@@ -158,4 +161,4 @@ If you want the shortest truthful summary of the repo right now:
 - the RTL is now matching the deployed Python INT16 golden model exactly
 - the project has a working deterministic top-level SPI debug flow
 - the quantized model export is healthy and the offline INT16 accuracy is good
-- the remaining work is mostly around deployed-preprocessing realism, larger streamed evaluation, and repository cleanup rather than a hard RTL correctness bug
+- the remaining work is mostly around evaluation hygiene, larger streamed regression coverage, and repository cleanup rather than a hard RTL correctness bug

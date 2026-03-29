@@ -16,7 +16,7 @@ Output dequantisation:
   - Targets are raw kW from CSV, so MAE is directly in kW.
 
 Usage (via run_cocotb.py):
-    STREAM_SAMPLES=70 python tb/cocotb/run_cocotb.py
+    STREAM_SAMPLES=200 python tb/cocotb/run_cocotb.py
 """
 
 from __future__ import annotations
