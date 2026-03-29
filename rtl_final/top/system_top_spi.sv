@@ -4,10 +4,10 @@
 // Pin budget: 6 total
 //   clk        — 100 MHz oscillator (Y9 on ZedBoard)
 //   rst_n      — active-low reset  (BTNC / T18 on ZedBoard)
-//   spi_sclk   — SPI clock from RPi  (Pmod JB1)
-//   spi_mosi   — SPI data in         (Pmod JB2)
-//   spi_miso   — SPI data out        (Pmod JB3)
-//   spi_cs_n   — SPI chip select     (Pmod JB4)
+//   spi_sclk   — SPI clock from RPi  (Pmod JC1_P)
+//   spi_mosi   — SPI data in         (Pmod JC1_N)
+//   spi_miso   — SPI data out        (Pmod JC2_P)
+//   spi_cs_n   — SPI chip select     (Pmod JC2_N)
 //
 // Hierarchy:
 //   system_top_spi
@@ -19,10 +19,10 @@ module system_top_spi #(
     parameter int D_OUT = 7,
     parameter int N_PAR = 8,
 
-    parameter bit USE_INTERNAL_WEIGHT_MEM  = 1'b1,
+    parameter bit USE_INTERNAL_WEIGHT_MEM   = 1'b1,
     parameter bit USE_BANKED_TCN_WEIGHT_MEM = 1'b0,
-    parameter     WEIGHT_HEX_DIR  = "",
-    parameter     TCN_BANK_HEX_DIR = ""
+    parameter     WEIGHT_HEX_DIR           = "",
+    parameter     TCN_BANK_HEX_DIR         = ""
 )(
     input  logic clk,
     input  logic rst_n,
@@ -46,17 +46,17 @@ module system_top_spi #(
     spi_slave #(
         .D_OUT (D_OUT)
     ) u_spi (
-        .clk            (clk),
-        .rst_n          (rst_n),
-        .spi_sclk       (spi_sclk),
-        .spi_mosi        (spi_mosi),
-        .spi_miso        (spi_miso),
-        .spi_cs_n        (spi_cs_n),
-        .in_valid        (in_valid),
-        .in_data         (in_data),
-        .pred_valid      (pred_valid),
-        .pred_stream     (pred_stream),
-        .pred_timestamp  (pred_timestamp)
+        .clk           (clk),
+        .rst_n         (rst_n),
+        .spi_sclk      (spi_sclk),
+        .spi_mosi      (spi_mosi),
+        .spi_miso      (spi_miso),
+        .spi_cs_n      (spi_cs_n),
+        .in_valid      (in_valid),
+        .in_data       (in_data),
+        .pred_valid    (pred_valid),
+        .pred_stream   (pred_stream),
+        .pred_timestamp(pred_timestamp)
     );
 
     // ── Inference pipeline (stream_proto_ctrl → TCN → FNN) ──────────
@@ -68,13 +68,13 @@ module system_top_spi #(
         .WEIGHT_HEX_DIR          (WEIGHT_HEX_DIR),
         .TCN_BANK_HEX_DIR        (TCN_BANK_HEX_DIR)
     ) u_inference (
-        .clk            (clk),
-        .rst_n          (rst_n),
-        .in_valid        (in_valid),
-        .in_data         (in_data),
-        .start           (pred_valid),
-        .pred_stream     (pred_stream),
-        .pred_timestamp  (pred_timestamp)
+        .clk           (clk),
+        .rst_n         (rst_n),
+        .in_valid      (in_valid),
+        .in_data       (in_data),
+        .start         (pred_valid),
+        .pred_stream   (pred_stream),
+        .pred_timestamp(pred_timestamp)
     );
 
 endmodule

@@ -6,17 +6,18 @@
 //
 //   1. Accumulates up to T_LEN=64 samples in a circular buffer.
 //   2. On trigger:
-//      a) Sets calendar/delta/lag features instantly          (0 cyc)
-//      b) Scans the buffer → sum, sum_sq, min, max           (64 cyc)
-//      c) Computes mean, var → features 16-20                 (1 cyc)
-//      d) Computes std = isqrt(var) → feature 18              (16 cyc)
-//      e) Streams 64 buffer samples to TCN  (oldest→newest)   (64 cyc)
+//      a) Sets calendar/delta features instantly              (0 cyc)
+//      b) Captures/latches lag features                       (1 cyc)
+//      c) Scans the buffer → sum, sum_sq, min, max          (128 cyc)
+//      d) Computes mean, var → features 16-20                 (4 cyc)
+//      e) Computes std = isqrt(var) → feature 18              (16 cyc)
+//      f) Streams 64 buffer samples to TCN  (oldest→newest)   (64 cyc)
 //   3. Features stable well before pool_valid (~258 K cycles later).
 //
 // Replaces input_shift_reg — handles both the sliding window buffer
 // AND the stream output for the TCN backbone.
 //
-// Total latency ≈ 145 cycles.
+// Total latency ≈ 213 cycles.
 // ============================================================================
 
 module aug_feature_compute #(
@@ -162,13 +163,31 @@ module aug_feature_compute #(
     // ═══════════════════════════════════════════════════════════════════
     // Computed intermediates
     // ═══════════════════════════════════════════════════════════════════
+    logic signed [31:0] mean_q;
+    logic signed [63:0] ex2_q;
+    logic signed [63:0] mean_sq_q;
+    logic signed [63:0] var_q;
     logic [31:0] var_u32;       // var_q24 clamped unsigned
+    logic signed [15:0] scan_sample_q;
+    logic signed [15:0] lag2_q, lag6_q, lag11_q;
+    logic signed [15:0] lag_sign_q;
 
     // ═══════════════════════════════════════════════════════════════════
     // FSM
     // ═══════════════════════════════════════════════════════════════════
-    typedef enum logic [2:0] {
-        S_IDLE, S_SCAN, S_CALC, S_SQRT, S_SQRT_DONE, S_STREAM, S_DONE
+    typedef enum logic [3:0] {
+        S_IDLE,
+        S_LAG_LATCH,
+        S_SCAN_READ,
+        S_SCAN_ACCUM,
+        S_CALC_PREP,
+        S_CALC_SQUARE,
+        S_CALC_VAR,
+        S_CALC_LATCH,
+        S_SQRT,
+        S_SQRT_DONE,
+        S_STREAM,
+        S_DONE
     } state_t;
     state_t state;
 
@@ -234,7 +253,16 @@ module aug_feature_compute #(
             acc_sum_sq <= '0;
             cur_min    <= '0;
             cur_max    <= '0;
+            mean_q     <= '0;
+            ex2_q      <= '0;
+            mean_sq_q  <= '0;
+            var_q      <= '0;
             var_u32    <= '0;
+            scan_sample_q <= '0;
+            lag2_q     <= '0;
+            lag6_q     <= '0;
+            lag11_q    <= '0;
+            lag_sign_q <= '0;
             counter    <= '0;
             ptr        <= '0;
             iter       <= '0;
@@ -275,76 +303,118 @@ module aug_feature_compute #(
                     aug_data[14] <= clamp16((delta_last + 32'sd1) >>> Q_SHIFT);
                     aug_data[15] <= clamp16(((delta_last - delta_pp) + 32'sd1) >>> Q_SHIFT);
 
-                    // ── Lag features: sign(p_last) * buf[-k] → Q11 ──
-                    begin
-                        automatic logic signed [15:0] sl2, sl6, sl11;
-                        sl2  = win_buf[head - T_W'(2)];
-                        sl6  = win_buf[head - T_W'(6)];
-                        sl11 = win_buf[head - T_W'(11)];
-                        aug_data[21] <= (p_last > 0) ? clamp16((32'(signed'(sl2))  + 1) >>> Q_SHIFT) :
-                                        (p_last < 0) ? clamp16((32'(signed'(-sl2)) + 1) >>> Q_SHIFT) : 16'd0;
-                        aug_data[22] <= (p_last > 0) ? clamp16((32'(signed'(sl6))  + 1) >>> Q_SHIFT) :
-                                        (p_last < 0) ? clamp16((32'(signed'(-sl6)) + 1) >>> Q_SHIFT) : 16'd0;
-                        aug_data[23] <= (p_last > 0) ? clamp16((32'(signed'(sl11)) + 1) >>> Q_SHIFT) :
-                                        (p_last < 0) ? clamp16((32'(signed'(-sl11))+ 1) >>> Q_SHIFT) : 16'd0;
-                    end
+                    // ── Capture lag samples onto a dedicated stage ──
+                    lag2_q  <= win_buf[head - T_W'(2)];
+                    lag6_q  <= win_buf[head - T_W'(6)];
+                    lag11_q <= win_buf[head - T_W'(11)];
+                    lag_sign_q <= (p_last > 0) ? 16'sd1 : (p_last < 0) ? -16'sd1 : 16'sd0;
 
                     // ── Init scan ────────────────────────────────────
                     acc_sum    <= '0;
                     acc_sum_sq <= '0;
                     cur_min    <= 16'sh7FFF;
                     cur_max    <= 16'sh8000;
+                    scan_sample_q <= '0;
                     counter    <= '0;
                     ptr        <= head;   // oldest sample
-                    state      <= S_SCAN;
+                    state      <= S_LAG_LATCH;
                 end
             end
 
             // ─────────────────────────────────────────────────────────
-            // SCAN — iterate buffer: accumulate sum, sum_sq, min, max
+            // LAG_LATCH — write lag features from registered lag samples
             // ─────────────────────────────────────────────────────────
-            S_SCAN: begin
+            S_LAG_LATCH: begin
+                if (lag_sign_q > 0) begin
+                    aug_data[21] <= clamp16((32'(signed'(lag2_q))  + 1) >>> Q_SHIFT);
+                    aug_data[22] <= clamp16((32'(signed'(lag6_q))  + 1) >>> Q_SHIFT);
+                    aug_data[23] <= clamp16((32'(signed'(lag11_q)) + 1) >>> Q_SHIFT);
+                end else if (lag_sign_q < 0) begin
+                    aug_data[21] <= clamp16((32'(signed'(-lag2_q))  + 1) >>> Q_SHIFT);
+                    aug_data[22] <= clamp16((32'(signed'(-lag6_q))  + 1) >>> Q_SHIFT);
+                    aug_data[23] <= clamp16((32'(signed'(-lag11_q)) + 1) >>> Q_SHIFT);
+                end else begin
+                    aug_data[21] <= 16'd0;
+                    aug_data[22] <= 16'd0;
+                    aug_data[23] <= 16'd0;
+                end
+                state <= S_SCAN_READ;
+            end
+
+            // ─────────────────────────────────────────────────────────
+            // SCAN_READ — register the next sample from the circular buffer
+            // ─────────────────────────────────────────────────────────
+            S_SCAN_READ: begin
+                scan_sample_q <= win_buf[ptr];
+                ptr <= (ptr == T_W'(T_LEN - 1)) ? T_W'(0) : ptr + T_W'(1);
+                state <= S_SCAN_ACCUM;
+            end
+
+            // ─────────────────────────────────────────────────────────
+            // SCAN_ACCUM — accumulate the registered sample statistics
+            // ─────────────────────────────────────────────────────────
+            S_SCAN_ACCUM: begin
                 begin
-                    automatic logic signed [15:0] s   = win_buf[ptr];
-                    automatic logic signed [31:0] s32 = 32'(signed'(s));
+                    automatic logic signed [31:0] s32;
+                    s32 = 32'(signed'(scan_sample_q));
                     acc_sum    <= acc_sum    + s32;
                     acc_sum_sq <= acc_sum_sq + (64'(signed'(s32)) * 64'(signed'(s32)));
-                    if (s < cur_min) cur_min <= s;
-                    if (s > cur_max) cur_max <= s;
+                    if (scan_sample_q < cur_min) cur_min <= scan_sample_q;
+                    if (scan_sample_q > cur_max) cur_max <= scan_sample_q;
                 end
-                ptr <= (ptr == T_W'(T_LEN - 1)) ? T_W'(0) : ptr + T_W'(1);
                 if (counter == 7'(T_LEN - 1))
-                    state <= S_CALC;
-                else
+                    state <= S_CALC_PREP;
+                else begin
                     counter <= counter + 7'd1;
+                    state   <= S_SCAN_READ;
+                end
             end
 
             // ─────────────────────────────────────────────────────────
-            // CALC — one cycle: mean, var, features 16-20, setup sqrt
+            // CALC_PREP — register mean/ex2 and cheap feature outputs
             // ─────────────────────────────────────────────────────────
-            S_CALC: begin
+            S_CALC_PREP: begin
+                mean_q <= (acc_sum + 32) >>> 6;              // mean in Q(IN_FRAC)
+                ex2_q  <= acc_sum_sq >>> 6;                  // E[X²] in Q(2*IN_FRAC)
+
+                // Cheap scalar outputs can be produced here.
+                aug_data[19] <= clamp16((32'(signed'(cur_min)) + 1) >>> Q_SHIFT);
+                aug_data[20] <= clamp16((32'(signed'(cur_max)) + 1) >>> Q_SHIFT);
+                state        <= S_CALC_SQUARE;
+            end
+
+            // ─────────────────────────────────────────────────────────
+            // CALC_SQUARE — isolate the mean square onto its own stage
+            // ─────────────────────────────────────────────────────────
+            S_CALC_SQUARE: begin
+                mean_sq_q    <= 64'(signed'(mean_q)) * 64'(signed'(mean_q));
+                aug_data[16] <= clamp16((mean_q + 1) >>> Q_SHIFT);
+                state        <= S_CALC_VAR;
+            end
+
+            // ─────────────────────────────────────────────────────────
+            // CALC_VAR — form/clamp variance on a dedicated stage
+            // ─────────────────────────────────────────────────────────
+            S_CALC_VAR: begin
                 begin
-                    automatic logic signed [31:0] m;
-                    automatic logic signed [63:0] E_x2, m_sq, v;
+                    automatic logic signed [63:0] v;
                     automatic logic [31:0]        vu;
 
-                    m     = (acc_sum + 32) >>> 6;              // mean in Q(IN_FRAC)
-                    E_x2  = acc_sum_sq >>> 6;                  // E[X²] in Q(2*IN_FRAC)
-                    m_sq  = 64'(signed'(m)) * 64'(signed'(m)); // (E[X])² in Q(2*IN_FRAC)
-                    v     = E_x2 - m_sq;                       // var in Q(2*IN_FRAC)
-                    vu    = (v <= 0) ? 32'd0 :
-                            (v > 64'hFFFF_FFFF) ? 32'hFFFF_FFFF : v[31:0];
+                    v  = ex2_q - mean_sq_q;
+                    vu = (v <= 0) ? 32'd0 :
+                         (v > 64'hFFFF_FFFF) ? 32'hFFFF_FFFF : v[31:0];
 
+                    var_q   <= v;
                     var_u32 <= vu;
-
-                    // mean → Q11
-                    aug_data[16] <= clamp16((m + 1) >>> Q_SHIFT);
-                    // var  → Q24 → Q11  (>> 13)
-                    aug_data[17] <= clamp16(32'(signed'(vu)) >>> 13);
-                    // min/max → Q11
-                    aug_data[19] <= clamp16((32'(signed'(cur_min)) + 1) >>> Q_SHIFT);
-                    aug_data[20] <= clamp16((32'(signed'(cur_max)) + 1) >>> Q_SHIFT);
                 end
+                state <= S_CALC_LATCH;
+            end
+
+            // ─────────────────────────────────────────────────────────
+            // CALC_LATCH — commit feature output and start sqrt
+            // ─────────────────────────────────────────────────────────
+            S_CALC_LATCH: begin
+                aug_data[17] <= clamp16(32'(signed'(var_u32)) >>> 13);
 
                 // Init sqrt (16 iterations: bit 15 down to 0)
                 sqrt_rem  <= '0;

@@ -121,8 +121,8 @@ module tb_aug_feature_compute;
         @(posedge clk);
         trigger = 0;
 
-        // Wait for done (total latency ~147 cycles, use 300 margin)
-        for (int i = 0; i < 300; i++) begin
+        // Wait for done (total latency ~212 cycles, use 400 margin)
+        for (int i = 0; i < 400; i++) begin
             @(posedge clk);
             if (done_count > 0) break;
         end

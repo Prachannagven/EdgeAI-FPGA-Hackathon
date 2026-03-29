@@ -11,6 +11,12 @@ The project currently contains:
 - Host-side runners in `tools/`
 - Quantized weights and exported metadata in `weights/`
 
+Latency summary:
+
+- a short measured latency note is in `inference_latency.md`
+- current non-SPI FPGA inference latency is `545331 cycles` = `5.45 ms @ 100 MHz`
+- the same note includes a GPU estimate and a code-backed CPU timing measurement for comparison
+
 ## Current State
 
 The deployed RTL path is functionally aligned with the Python INT16 golden model.
@@ -116,6 +122,22 @@ Useful note:
 
 - the cocotb wrapper now scrubs conflicting Xilinx runtime library paths before launching Verilator
 - if Verilator crashes after `$finish` but `sim_build/results.xml` shows a passing test, the runner treats that as success
+
+### Non-SPI inference latency check
+
+```bash
+/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python tb/cocotb/run_cocotb.py --latency
+```
+
+This runs the direct latency measurement on `system_top_stream_pl`, excluding SPI transfer time.
+
+### CPU inference timing check
+
+```bash
+/home/ppal/Documents/Code/boo/EdgeAI-FPGA-Hackathon/.venv/bin/python tools/measure_cpu_latency.py --windows 64 --warmup 8 --repeats 3
+```
+
+This benchmarks the deployed INT16 Python/NumPy reference path on CPU and reports measured time plus cycle counts using the active CPU frequency.
 
 ### Deterministic SPI top-level testbench with XSIM
 

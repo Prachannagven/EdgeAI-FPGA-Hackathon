@@ -65,12 +65,13 @@ module linear_layer
 
     // ── Constants ──────────────────────────────────────────────────────
     localparam int SHIFT       = IN_FRAC + W_FRAC - OUT_FRAC;
-    // Total cycles per output channel: D_IN+3
+    // Total cycles per output channel: D_IN+4
     //   sub=0         : clear MAC
     //   sub=1..D_IN   : MAC fires for ic=0..D_IN-1
     //   sub=D_IN+1    : smac_acc has all D_IN products registered (settle)
-    //   sub=D_IN+2    : read smac_acc, add bias, write y_reg[oc]
-    localparam int CYCS_PER_OC = D_IN + 3;
+    //   sub=D_IN+2    : read smac_acc, add bias, requant into y_val_lat
+    //   sub=D_IN+3    : write y_reg[oc] from y_val_lat
+    localparam int CYCS_PER_OC = D_IN + 4;
     localparam int OC_W        = $clog2(D_OUT + 1) + 1;
     localparam int SUB_W       = $clog2(CYCS_PER_OC + 1) + 1;
 
@@ -145,6 +146,7 @@ module linear_layer
     logic              y_reg_valid;
 
     logic signed [31:0] b_latch; // holds bias data latched at sub=1
+    logic signed [15:0] y_val_lat;
 
     // Weight BRAM — address uses registered w_base to avoid multiplication
     assign w_rd_en   = (state == S_MAC) && (sub <= SUB_W'(D_IN - 1));
@@ -168,6 +170,7 @@ module linear_layer
             smac_a   <= '0;
             smac_b   <= '0;
             b_latch  <= '0;
+            y_val_lat <= '0;
             y_reg_valid <= 1'b0;
         end else begin
             smac_clr <= 1'b0;
@@ -209,11 +212,15 @@ module linear_layer
                         automatic logic signed [47:0] total;
                         total = smac_acc + 48'(signed'(b_latch));
                         if (EN_RELU)
-                            y_reg[cur_oc] <= (total >= 0)
+                            y_val_lat <= (total >= 0)
                                 ? q_round_shift_sat16(total, SHIFT)
                                 : '0;
                         else
-                            y_reg[cur_oc] <= q_round_shift_sat16(total, SHIFT);
+                            y_val_lat <= q_round_shift_sat16(total, SHIFT);
+                    end
+
+                    if (sub == SUB_W'(D_IN + 3)) begin
+                        y_reg[cur_oc] <= y_val_lat;
                         if (cur_oc == OC_W'(D_OUT - 1))
                             y_reg_valid <= 1'b1;
                     end

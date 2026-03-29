@@ -107,6 +107,8 @@ module temporal_block_rt
     logic signed [15:0] mac_a [N_PAR];
     logic signed [15:0] mac_b;
     logic signed [47:0] mac_acc [N_PAR];
+    logic signed [15:0] c1_w_lat [N_PAR];
+    logic signed [15:0] c2_w_lat [N_PAR];
 
     mac_array #(.N_MACS(N_PAR), .DATA_WIDTH(16), .ACC_WIDTH(48)) u_mac (
         .clk(clk), .rst_n(rst_n),
@@ -136,11 +138,13 @@ module temporal_block_rt
     // ── Working registers ────────────────────────────────────────────
     logic signed [15:0] x_saved    [C];
     logic signed [15:0] c1_out     [C];
+    logic signed [15:0] c1_val_lat [N_PAR];
     logic signed [15:0] c2_val_lat [N_PAR];
+    logic signed [47:0] y_sum_lat  [N_PAR];
 
     // ── FSM ──────────────────────────────────────────────────────────
     typedef enum logic [2:0] {S_IDLE, S_RECV, S_RST, S_PROC} state_t;
-    typedef enum logic [2:0] {PS_RD, PS_RD2, PS_C1, PS_UPD2, PS_C2, PS_RA} pstate_t;
+    typedef enum logic [2:0] {PS_RD, PS_RD2, PS_C1, PS_C1_POST, PS_UPD2, PS_C2, PS_C2_POST, PS_RA} pstate_t;
     state_t  state;
     pstate_t pstate;
 
@@ -190,9 +194,12 @@ module temporal_block_rt
     logic [PTR_W-1:0]   c2_taps_a [K];   // config A taps for conv2
     logic [PTR_W-1:0]   c2_taps_b [K];   // config B taps for conv2
     logic [PTR_W-1:0]   c1_tap_a, c1_tap_b, c2_tap_a, c2_tap_b;
+    logic [PTR_W-1:0]   c1_tap_sel_r, c2_tap_sel_r;
+    logic [IC_W-1:0]    c1_ic_sel_r, c2_ic_sel_r;
     logic [PTR_W:0]     win_d_sel;
     logic [K_W-1:0]     dil_sel;
     logic               c1_tap_valid, c2_tap_valid;
+    logic               c1_tap_valid_r, c2_tap_valid_r;
 
     always_comb begin
         win_d_sel = sel_r ? (PTR_W + 1)'(WIN_D_B) : (PTR_W + 1)'(WIN_D_A);
@@ -220,17 +227,17 @@ module temporal_block_rt
             case (pstate)
                 PS_C1: begin
                     if (sub == '0) mac_clr = 1'b1;
-                    if (sub >= SUB_W'(1) && sub <= SUB_W'(TAPS_C1)) begin
+                    if (sub >= SUB_W'(2) && sub <= SUB_W'(TAPS_C1 + 1)) begin
                         mac_en = 1'b1;
-                        for (int p = 0; p < N_PAR; p++) mac_a[p] = c1_w_rd_data[p];
+                        for (int p = 0; p < N_PAR; p++) mac_a[p] = c1_w_lat[p];
                         mac_b = c1_act_r;
                     end
                 end
                 PS_C2: begin
                     if (sub == '0) mac_clr = 1'b1;
-                    if (sub >= SUB_W'(1) && sub <= SUB_W'(TAPS_C2)) begin
+                    if (sub >= SUB_W'(2) && sub <= SUB_W'(TAPS_C2 + 1)) begin
                         mac_en = 1'b1;
-                        for (int p = 0; p < N_PAR; p++) mac_a[p] = c2_w_rd_data[p];
+                        for (int p = 0; p < N_PAR; p++) mac_a[p] = c2_w_lat[p];
                         mac_b = c2_act_r;
                     end
                 end
@@ -293,17 +300,41 @@ module temporal_block_rt
             c2_fill   <= '0;
             c1_w_base <= '0;
             c2_w_base <= '0;
+            for (int p = 0; p < N_PAR; p++)
+                c1_val_lat[p] <= '0;
+            for (int p = 0; p < N_PAR; p++) begin
+                c2_val_lat[p] <= '0;
+                c1_w_lat[p]   <= '0;
+                c2_w_lat[p]   <= '0;
+                y_sum_lat[p]  <= '0;
+            end
+            c1_tap_sel_r   <= '0;
+            c2_tap_sel_r   <= '0;
+            c1_ic_sel_r    <= '0;
+            c2_ic_sel_r    <= '0;
+            c1_tap_valid_r <= 1'b0;
+            c2_tap_valid_r <= 1'b0;
         end else begin
             y_valid <= 1'b0;
 
-            // Registered circ-buffer reads with config MUX (2:1 on tap index)
-            c1_act_r <= c1_tap_valid
-                      ? (sel_r ? c1_circ[c1_tap_b][ic_addr]
-                               : c1_circ[c1_tap_a][ic_addr])
+            // Stage 1: register the selected tap and channel index.
+            // Stage 2: use only registered addresses for the circular-buffer read.
+            c1_tap_sel_r   <= sel_r ? c1_tap_b : c1_tap_a;
+            c2_tap_sel_r   <= sel_r ? c2_tap_b : c2_tap_a;
+            c1_ic_sel_r    <= ic_addr;
+            c2_ic_sel_r    <= ic_addr;
+            c1_tap_valid_r <= c1_tap_valid;
+            c2_tap_valid_r <= c2_tap_valid;
+            for (int p = 0; p < N_PAR; p++) begin
+                c1_w_lat[p] <= c1_w_rd_data[p];
+                c2_w_lat[p] <= c2_w_rd_data[p];
+            end
+
+            c1_act_r <= c1_tap_valid_r
+                      ? c1_circ[c1_tap_sel_r][c1_ic_sel_r]
                       : '0;
-            c2_act_r <= c2_tap_valid
-                      ? (sel_r ? c2_circ[c2_tap_b][ic_addr]
-                               : c2_circ[c2_tap_a][ic_addr])
+            c2_act_r <= c2_tap_valid_r
+                      ? c2_circ[c2_tap_sel_r][c2_ic_sel_r]
                       : '0;
 
             // Bias pipeline: latch arriving data 1 cycle after request
@@ -411,19 +442,22 @@ module temporal_block_rt
                         end
                     end
 
-                    if (sub == SUB_W'(TAPS_C1 + 2)) begin
+                    if (sub == SUB_W'(TAPS_C1 + 3)) begin
                         // Requant with compile-time-constant shifts + 2:1 MUX
                         for (int p = 0; p < N_PAR; p++) begin
-                            automatic int oc;
                             automatic logic signed [47:0] total;
                             automatic logic signed [15:0] rq_a, rq_b;
-                            oc = int'(grp) * N_PAR + p;
                             total = mac_acc[p] + 48'(signed'(c1_bias_buf[p]));
                             rq_a = q_round_shift_sat16(total, SHIFT_C1_A);
                             rq_b = q_round_shift_sat16(total, SHIFT_C1_B);
-                            c1_out[oc] <= (total >= 0)
-                                ? (sel_r ? rq_b : rq_a)
-                                : '0;
+                            c1_val_lat[p] <= sel_r ? rq_b : rq_a;
+                        end
+                        sub <= SUB_W'(int'(sub) + 1);
+                    end else if (sub == SUB_W'(TAPS_C1 + 4)) begin
+                        for (int p = 0; p < N_PAR; p++) begin
+                            automatic int oc;
+                            oc = int'(grp) * N_PAR + p;
+                            c1_out[oc] <= (c1_val_lat[p] >= 0) ? c1_val_lat[p] : '0;
                         end
                         if (int'(grp) == N_GROUPS - 1) begin
                             grp <= '0; sub <= '0;
@@ -479,7 +513,7 @@ module temporal_block_rt
                         end
                     end
 
-                    if (sub == SUB_W'(TAPS_C2 + 2)) begin
+                    if (sub == SUB_W'(TAPS_C2 + 3)) begin
                         // Conv2 requant → pipeline latch (SHIFT_C2 is constant)
                         for (int p = 0; p < N_PAR; p++) begin
                             automatic int oc;
@@ -489,8 +523,8 @@ module temporal_block_rt
                             c2_val_lat[p] <= q_round_shift_sat16(c2_total, SHIFT_C2);
                         end
                         sub <= SUB_W'(int'(sub) + 1);
-                    end else if (sub == SUB_W'(TAPS_C2 + 3)) begin
-                        // Residual add + ReLU with compile-time-constant shifts
+                    end else if (sub == SUB_W'(TAPS_C2 + 4)) begin
+                        // Stage 1: form residual sum on a dedicated cycle.
                         for (int p = 0; p < N_PAR; p++) begin
                             automatic int oc;
                             automatic logic signed [47:0] a64, b64, ra_a, ra_b, ra_sum;
@@ -525,18 +559,30 @@ module temporal_block_rt
                                 ra_b = ra_b + b64;
 
                             ra_sum = sel_r ? ra_b : ra_a;
-                            y_data[oc] <= (ra_sum >= 0) ? sat16(ra_sum) : '0;
+                            y_sum_lat[p] <= ra_sum;
                         end
-                        if (int'(grp) == N_GROUPS - 1) begin
-                            pstate <= PS_RA;
-                        end else begin
-                            grp <= GRP_W'(int'(grp) + 1);
-                            sub <= '0;
-                            k_addr <= '0; ic_addr <= '0;
-                            c2_w_base <= C2_W_ADDR_W'((int'(grp) + 1) * TAPS_C2);
-                        end
+                        pstate <= PS_C2_POST;
                     end else begin
                         sub <= SUB_W'(int'(sub) + 1);
+                    end
+                end
+
+                // ── Final output write after registered residual sum ─────
+                PS_C2_POST: begin
+                    for (int p = 0; p < N_PAR; p++) begin
+                        automatic int oc;
+                        oc = int'(grp) * N_PAR + p;
+                        y_data[oc] <= (y_sum_lat[p] >= 0) ? sat16(y_sum_lat[p]) : '0;
+                    end
+
+                    if (int'(grp) == N_GROUPS - 1) begin
+                        pstate <= PS_RA;
+                    end else begin
+                        grp <= GRP_W'(int'(grp) + 1);
+                        sub <= '0;
+                        k_addr <= '0; ic_addr <= '0;
+                        c2_w_base <= C2_W_ADDR_W'((int'(grp) + 1) * TAPS_C2);
+                        pstate <= PS_C2;
                     end
                 end
 

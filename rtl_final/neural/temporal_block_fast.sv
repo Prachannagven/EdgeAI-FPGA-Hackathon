@@ -163,11 +163,12 @@ module temporal_block_fast
     logic signed [15:0] x_saved    [C_IN];
     logic signed [15:0] c1_out     [C_OUT];
     logic signed [15:0] sk_latch   [C_OUT];
+    logic signed [15:0] c1_val_lat [N_PAR];  // pipeline reg: conv1 requant → relu
     logic signed [15:0] c2_val_lat [N_PAR];  // pipeline reg: conv2 requant → res-add
 
     // ── FSM state ────────────────────────────────────────────────────
     typedef enum logic [2:0] {S_IDLE, S_RECV, S_RST, S_PRELOAD, S_PROC} state_t;
-    typedef enum logic [2:0] {PS_RD, PS_RD2, PS_SK, PS_C1, PS_UPD2, PS_C2, PS_RA} pstate_t;
+    typedef enum logic [2:0] {PS_RD, PS_RD2, PS_SK, PS_C1, PS_C1_POST, PS_UPD2, PS_C2, PS_RA} pstate_t;
     state_t  state;
     pstate_t pstate;
 
@@ -333,6 +334,8 @@ module temporal_block_fast
                 c2_bias[c]  <= '0;
                 sk_bias[c]  <= '0;
             end
+            for (int p = 0; p < N_PAR; p++)
+                c1_val_lat[p] <= '0;
             for (int c = 0; c < C_IN; c++) x_saved[c] <= '0;
             c1_head   <= '0;
             c2_head   <= '0;
@@ -510,9 +513,14 @@ module temporal_block_fast
                             logic signed [47:0] total;
                             oc = int'(grp) * N_PAR + p;
                             total = mac_acc[p] + 48'(signed'(c1_bias[oc]));
-                            c1_out[oc] <= (total >= 0)
-                                ? q_round_shift_sat16(total, SHIFT_C1)
-                                : '0;
+                            c1_val_lat[p] <= q_round_shift_sat16(total, SHIFT_C1);
+                        end
+                        sub <= SUB_W'(int'(sub) + 1);
+                    end else if (sub == SUB_W'(TAPS_C1 + 3)) begin
+                        for (int p = 0; p < N_PAR; p++) begin
+                            int oc;
+                            oc = int'(grp) * N_PAR + p;
+                            c1_out[oc] <= (c1_val_lat[p] >= 0) ? c1_val_lat[p] : '0;
                         end
                         if (int'(grp) == N_GROUPS - 1) begin
                             grp <= '0; sub <= '0;

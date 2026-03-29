@@ -16,13 +16,13 @@ proc resolve_repo_path {repo_dir p} {
 
 set part         "xc7z020clg484-1"
 set project_name "edgeai_stream_top"
-# Banked TCN BRAM mode currently has a dedicated behavioral proof script and
-# is not the safe default for implementation builds. Keep the default path on
-# the flat internal memories unless explicitly requested.
+# Stream implementation builds should use the canonical stream_eval artifact
+# tree, which contains both the flat hex files and the bank-split TCN weights.
 set weights_dir  [file normalize [file join $repo_dir weights quantized_weights golden stream_eval]]
 set out_dir      [file normalize [file join $repo_dir vivado out_stream]]
 set jobs         6
-set use_banked_tcn_weight_mem 0
+set use_banked_tcn_weight_mem 1
+set n_par        8
 
 if {$argc >= 1} { set part         [lindex $argv 0] }
 if {$argc >= 2} { set project_name [lindex $argv 1] }
@@ -30,6 +30,7 @@ if {$argc >= 3} { set weights_dir  [resolve_repo_path $repo_dir [lindex $argv 2]
 if {$argc >= 4} { set out_dir      [resolve_repo_path $repo_dir [lindex $argv 3]] }
 if {$argc >= 5} { set jobs         [lindex $argv 4] }
 if {$argc >= 6} { set use_banked_tcn_weight_mem [lindex $argv 5] }
+if {$argc >= 7} { set n_par        [lindex $argv 6] }
 
 set prj_dir [file join $repo_dir vivado project_stream $project_name]
 file mkdir $prj_dir
@@ -42,6 +43,7 @@ puts "INFO: weights_dir=$weights_dir"
 puts "INFO: out_dir=$out_dir"
 puts "INFO: jobs=$jobs"
 puts "INFO: use_banked_tcn_weight_mem=$use_banked_tcn_weight_mem"
+puts "INFO: n_par=$n_par"
 
 if {![file exists [file join $weights_dir b0_c1_w.hex]]} {
     puts "ERROR: Missing weights in $weights_dir"
@@ -50,25 +52,28 @@ if {![file exists [file join $weights_dir b0_c1_w.hex]]} {
 }
 
 if {$use_banked_tcn_weight_mem} {
-    set required_banked_files [list \
-        b0_c1_w.hex.b0 \
-        b0_c2_w.hex.b0 \
-        b0_sk_w.hex.b0 \
-        b1_c1_w.hex.b0 \
-        b1_c2_w.hex.b0 \
-        b2_c1_w.hex.b0 \
-        b2_c2_w.hex.b0 \
+    set required_banked_roots [list \
+        b0_c1_w.hex \
+        b0_c2_w.hex \
+        b0_sk_w.hex \
+        b1_c1_w.hex \
+        b1_c2_w.hex \
+        b2_c1_w.hex \
+        b2_c2_w.hex \
     ]
 
-    foreach f $required_banked_files {
-        set abs_f [file join $weights_dir $f]
-        if {![file exists $abs_f]} {
-            puts "ERROR: Missing banked TCN weight file: $abs_f"
-            puts "ERROR: build_stream_top_impl.tcl was invoked with USE_BANKED_TCN_WEIGHT_MEM=1"
-            puts "ERROR: Regenerate stream_eval artifacts with:"
-            puts "ERROR:   python tb/golden/gen_stream_eval_vectors.py"
-            puts "ERROR:   python tb/golden/gen_banked_hex.py"
-            exit 2
+    for {set bank 0} {$bank < $n_par} {incr bank} {
+        foreach root $required_banked_roots {
+            set abs_f [file join $weights_dir "${root}.b${bank}"]
+            if {![file exists $abs_f]} {
+                puts "ERROR: Missing banked TCN weight file: $abs_f"
+                puts "ERROR: build_stream_top_impl.tcl was invoked with USE_BANKED_TCN_WEIGHT_MEM=1"
+                puts "ERROR: Expected one file per bank for N_PAR=$n_par"
+                puts "ERROR: Regenerate stream_eval artifacts with:"
+                puts "ERROR:   python tb/golden/gen_stream_eval_vectors.py"
+                puts "ERROR:   python tb/golden/gen_banked_hex.py"
+                exit 2
+            }
         }
     }
 }
@@ -109,7 +114,7 @@ add_files -norecurse $abs_rtl
 add_files -fileset constrs_1 [file join $repo_dir vivado stream_top.xdc]
 
 set_property top synth_wrapper [current_fileset]
-set generic_str "USE_INTERNAL_WEIGHT_MEM=1 USE_BANKED_TCN_WEIGHT_MEM=${use_banked_tcn_weight_mem} WEIGHT_HEX_DIR=${weights_dir}/ TCN_BANK_HEX_DIR=${weights_dir}/"
+set generic_str "N_PAR=${n_par} USE_INTERNAL_WEIGHT_MEM=1 USE_BANKED_TCN_WEIGHT_MEM=${use_banked_tcn_weight_mem} WEIGHT_HEX_DIR=${weights_dir}/ TCN_BANK_HEX_DIR=${weights_dir}/"
 set_property generic $generic_str [current_fileset]
 
 update_compile_order -fileset sources_1

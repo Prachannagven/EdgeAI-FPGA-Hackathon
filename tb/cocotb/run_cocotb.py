@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Verilator + cocotb runner for system_top_spi.
+Verilator + cocotb runner for the RTL tops used by cocotb tests.
 
 Usage:
     cd <project_root>
     python tb/cocotb/run_cocotb.py [--windows N]
 
 The runner:
-  1. Compiles all rtl_final/*.sv → Verilator model
-  2. Runs the cocotb test_spi_mae test
-  3. Prints MAE results
+    1. Compiles all rtl_final/*.sv → Verilator model
+    2. Runs either the SPI MAE regression or the non-SPI latency test
+    3. Prints the selected test's results
 """
 
 import argparse
@@ -90,6 +90,11 @@ def main() -> int:
         action="store_true",
         help="Use banked TCN weight memories and bank-split hex files",
     )
+    parser.add_argument(
+        "--latency",
+        action="store_true",
+        help="Run the direct non-SPI inference latency test on system_top_stream_pl",
+    )
     args = parser.parse_args()
 
     try:
@@ -105,10 +110,12 @@ def main() -> int:
     # The WEIGHT_HEX_DIR needs a trailing slash for {dir, filename} concatenation
     hex_dir = str(SPI_EVAL_DIR) + "/"
     tcn_bank_hex_dir = (str(STREAM_EVAL_DIR) + "/") if args.banked else ""
+    hdl_toplevel = "system_top_stream_pl" if args.latency else "system_top_spi"
+    test_module = "test_inference_latency" if args.latency else "test_spi_mae"
 
     runner.build(
         verilog_sources=sv_files,
-        hdl_toplevel="system_top_spi",
+        hdl_toplevel=hdl_toplevel,
         always=True,
         waves=args.waves,
         build_args=[
@@ -136,8 +143,8 @@ def main() -> int:
 
     try:
         runner.test(
-            hdl_toplevel="system_top_spi",
-            test_module="test_spi_mae",
+            hdl_toplevel=hdl_toplevel,
+            test_module=test_module,
             waves=args.waves,
         )
     except SystemExit as exc:
